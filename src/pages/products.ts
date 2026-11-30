@@ -97,12 +97,7 @@ export function productsSection(content: Content): HTMLElement {
   const hero = h(
     'section',
     { class: 'products-hero' },
-    h(
-      'div',
-      { class: 'products-hero-copy' },
-      h('h2', { class: 'products-hero-title' }, copy.title),
-      h('p', { class: 'products-hero-summary' }, copy.summary),
-    ),
+    h('div', { class: 'products-hero-copy' }, h('h2', { class: 'products-hero-title' }, copy.title)),
     orbit(
       featured.map((p) => ({ id: p.id, name: p.name, image: p.featuredImage ?? p.image })),
       { rotationSeconds: copy.rotationSeconds, onPick: (id) => openProduct(byId.get(id)!, content) },

@@ -3,6 +3,15 @@
 - **Role:** Project owner
 - **Started:** 2026-11-23
 
+## 2026-11-30 (Products page heading)
+
+- **Changed:** the top of Gallery → Products. The heading is now "Our products", the line is "A few of our packs in motion. The full range is below.", and the small label is gone (`productsPage.eyebrow` was removed from the schema, content.json and `src/pages/products.ts`).
+- **Why:** the rotating packs are there for the effect; they are not the best sellers.
+- **Live:** commit `2b4defd` on `presentation-v` and `main`, deployed to production, then `db:upgrade` on `db-02` (only `productsPage` changed). Deployed before the database update because the old code required the removed field.
+- **Checked:** build, 79 tests, and the live page at laptop size.
+- **Then:** the line under the heading was removed too (`productsPage.summary`), so only "Our products" stays above the packs. Released the same way: code first, then `db:upgrade`.
+- **Left alone (owner's call for now):** "best sellers" in the Marico film and in the `best-sellers` slide.
+
 ## 2026-11-23 (Backend phase 7: go live, part 1)
 
 - **Production database (`db-02`):** migrated and seeded with the 11 sections, the first history entry and the 2 admins (starting password from .env, which must be changed at first sign-in).

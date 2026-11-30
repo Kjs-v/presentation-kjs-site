@@ -1214,10 +1214,6 @@ main > * {
   color: var(--c-heading);
   margin: 6px 0 8px;
 }
-.products-hero-summary {
-  color: var(--c-muted);
-  font-size: clamp(16px, 1.4vw, 24px);
-}
 .orbit {
   position: relative;
   min-height: 300px;

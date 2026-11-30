@@ -194,7 +194,6 @@ export const homeSchema = z.object({
 /** Products, shown in the Gallery's Products tab ("/gallery/products"): rotating best sellers on top, the full catalogue below. */
 export const productsPageSchema = z.object({
   title: z.string().describe('Title over the rotating products'),
-  summary: z.string().describe('Text under the title'),
   rotationSeconds: z.number().min(10).max(600).describe('Seconds for one full rotation (bigger = slower)'),
   catalogTitle: z.string().describe('Heading of the full product list'),
   allLabel: z.string().describe('Filter button that shows every group'),
