@@ -350,9 +350,8 @@
     ]
   },
   "productsPage": {
-    "eyebrow": "Our range",
-    "title": "Best sellers",
-    "summary": "A selection of our most popular packs. Hover to pause, click a pack to see its details.",
+    "title": "Our products",
+    "summary": "A few of our packs in motion. The full range is below.",
     "rotationSeconds": 60,
     "catalogTitle": "All products",
     "allLabel": "All products",

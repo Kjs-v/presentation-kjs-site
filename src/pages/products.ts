@@ -100,7 +100,6 @@ export function productsSection(content: Content): HTMLElement {
     h(
       'div',
       { class: 'products-hero-copy' },
-      h('p', { class: 'eyebrow' }, copy.eyebrow),
       h('h2', { class: 'products-hero-title' }, copy.title),
       h('p', { class: 'products-hero-summary' }, copy.summary),
     ),
