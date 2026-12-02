@@ -4,6 +4,7 @@
  *
  *   npm run db:upgrade               # dev database (DATABASE_URL)
  *   npm run db:upgrade -- --dry-run  # only show what would change
+ *   npm run db:upgrade -- --production [--dry-run]  # production database (PRODUCTION_DATABASE_URL)
  *
  * See docs/BACKEND-PLAN.md before running it on production.
  */
@@ -12,6 +13,12 @@ import path from 'node:path';
 import { upgradeDatabase } from '../server/upgrade';
 
 const dryRun = process.argv.includes('--dry-run');
+const production = process.argv.includes('--production');
+if (production) {
+  if (!process.env.PRODUCTION_DATABASE_URL) throw new Error('PRODUCTION_DATABASE_URL is missing from .env');
+  process.env.DATABASE_URL = process.env.PRODUCTION_DATABASE_URL;
+  console.log('Using the PRODUCTION database.');
+}
 const root = path.resolve(import.meta.dirname, '..');
 const WHY = {
   added: 'added from content.json',

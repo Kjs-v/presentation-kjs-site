@@ -113,7 +113,7 @@
             "footerBg": "#f5f6fa",
             "photoBg": "#ffffff",
             "scrim": "#ffffffe6",
-            "heroOverlay": "linear-gradient(90deg, #fffffff5 0%, #ffffffd9 36%, #ffffff40 66%, #ffffff00)",
+            "heroOverlay": "none",
             "heroText": "#16213a",
             "heroMuted": "#34405a",
             "heroShadow": "none",
@@ -141,7 +141,7 @@
             "footerBg": "#162f82",
             "photoBg": "#f5f7ff",
             "scrim": "#13286ecc",
-            "heroOverlay": "linear-gradient(90deg, #13286ef2 0%, #1a3591cc 36%, #1c3a9e40 68%, #1c3a9e10)",
+            "heroOverlay": "none",
             "heroText": "#ffffff",
             "heroMuted": "#e3e9ff",
             "heroShadow": "0 3px 0 #0f2366",
@@ -467,10 +467,6 @@
         {
           "value": "64,693 m²",
           "label": "Total built area (planned)"
-        },
-        {
-          "value": "₹651 cr",
-          "label": "Announced investment"
         },
         {
           "value": "44 acres",
