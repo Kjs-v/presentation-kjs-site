@@ -11,26 +11,25 @@ import { byOrder, cards, groupBy, productTile, stats, tile, partnerLogo } from '
 import { notFoundPage } from './not-found';
 import { supplyChainSection } from './supply-chain';
 
-type Section = (unit: Unit, content: Content) => HTMLElement[];
+type Tab = Unit['tabs'][number];
+type Section = (unit: Unit, content: Content, tab: Tab) => HTMLElement[];
 
 const empty = (text: string) => [h('p', { class: 'empty' }, text)];
 
 /**
- * unit.productPacks: a grid of client packs showing one row, with a button that opens the rest.
+ * A titled grid that shows one row, with a button that opens the rest.
  * The row length follows the grid's column count, so it stays one row at any screen width.
  */
-function packShowcase(pp: NonNullable<Unit['productPacks']>, content: Content): HTMLElement[] {
-  const byId = new Map(content.clientPacks.map((p) => [p.id, p]));
-  const tiles = pp.packs.map((id) => byId.get(id)!).map((p) => tile(p.image, p.name));
+function foldedGrid(title: string, tiles: HTMLElement[], showAll: string, showLess: string): HTMLElement[] {
   const grid = h('div', { class: 'tile-grid' }, ...tiles);
   const toggle = h('button', { type: 'button', class: 'secondary show-all', 'aria-expanded': 'false' });
   let open = false;
   const layout = () => {
     const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
-    // A class, not `hidden`, so the PDF (print) still shows every pack.
+    // A class, not `hidden`, so the PDF (print) still shows every tile.
     tiles.forEach((t, i) => t.classList.toggle('folded', !open && i >= cols));
     toggle.hidden = tiles.length <= cols;
-    toggle.textContent = open ? pp.showLessLabel : `${pp.showAllLabel} (${tiles.length})`;
+    toggle.textContent = open ? showLess : `${showAll} (${tiles.length})`;
     toggle.setAttribute('aria-expanded', String(open));
   };
   toggle.addEventListener('click', () => {
@@ -41,35 +40,58 @@ function packShowcase(pp: NonNullable<Unit['productPacks']>, content: Content): 
   new ResizeObserver(layout).observe(grid);
   layout();
   return [
-    h('h3', { class: 'group-title' }, pp.title, h('span', {}, String(tiles.length))),
+    h('h3', { class: 'group-title' }, title, h('span', {}, String(tiles.length))),
     grid,
     h('div', { class: 'actions show-all-row' }, toggle),
   ];
 }
 
+/** A group heading and its tiles: folded to one row when the tab has show-all labels, otherwise all shown. */
+function group(title: string, tiles: HTMLElement[], tab: Tab): HTMLElement[] {
+  if (tab.showAllLabel && tab.showLessLabel)
+    return foldedGrid(title, tiles, tab.showAllLabel, tab.showLessLabel);
+  return [
+    h('h3', { class: 'group-title' }, title, h('span', {}, String(tiles.length))),
+    h('div', { class: 'tile-grid' }, ...tiles),
+  ];
+}
+
+/** unit.productPacks: client packs at the top of the Products section, one row, then "Show all". */
+function packShowcase(pp: NonNullable<Unit['productPacks']>, content: Content): HTMLElement[] {
+  const byId = new Map(content.clientPacks.map((p) => [p.id, p]));
+  const tiles = pp.packs.map((id) => byId.get(id)!).map((p) => tile(p.image, p.name));
+  return foldedGrid(pp.title, tiles, pp.showAllLabel, pp.showLessLabel);
+}
+
 /** One renderer per tab id. To add a new kind of section, add its id to unitTabIds in the schema and a renderer here. */
 const sections: Record<UnitTabId, Section> = {
-  products: (unit, content) => {
+  products: (unit, content, tab) => {
     const { products } = content;
     const list = products.filter((p) => p.unit === unit.id).sort(byOrder);
     const showcase = unit.productPacks ? packShowcase(unit.productPacks, content) : [];
     if (!list.length) return showcase.length ? showcase : empty('No products added yet.');
     return showcase.concat(
-      groupBy(list, (p) => p.group).flatMap(([group, items]) => [
-        h('h3', { class: 'group-title' }, group, h('span', {}, String(items.length))),
-        h('div', { class: 'tile-grid' }, ...items.map((p) => productTile(p, content))),
-      ]),
+      groupBy(list, (p) => p.group).flatMap(([name, items]) =>
+        group(
+          name,
+          items.map((p) => productTile(p, content)),
+          tab,
+        ),
+      ),
     );
   },
-  customers: (unit, { clientPacks, site }) => {
+  customers: (unit, { clientPacks, site }, tab) => {
     const list = clientPacks.filter((p) => p.unit === unit.id).sort(byOrder);
     if (!list.length) return empty('No customers added yet.');
     return [
       h('div', { class: 'logos compact' }, ...site.partners.map(partnerLogo)),
-      ...groupBy(list, (p) => p.brand).flatMap(([brand, items]) => [
-        h('h3', { class: 'group-title' }, brand, h('span', {}, String(items.length))),
-        h('div', { class: 'tile-grid' }, ...items.map((p) => tile(p.image, p.name))),
-      ]),
+      ...groupBy(list, (p) => p.brand).flatMap(([brand, items]) =>
+        group(
+          brand,
+          items.map((p) => tile(p.image, p.name)),
+          tab,
+        ),
+      ),
     ];
   },
   about: (unit) => [
@@ -120,7 +142,7 @@ function certCard(c: Certification): HTMLElement {
 }
 
 /** One section of a unit, below the photo. Also used to build the full-profile PDF. */
-export function unitPanel(unit: Unit, tab: Unit['tabs'][number], content: Content): HTMLElement {
+export function unitPanel(unit: Unit, tab: Tab, content: Content): HTMLElement {
   return h(
     'section',
     { class: 'unit-panel', id: 'unit-panel' },
@@ -129,9 +151,25 @@ export function unitPanel(unit: Unit, tab: Unit['tabs'][number], content: Conten
       { class: 'wrap' },
       // Supply Chain brings its own heading (content.supplyChain.title).
       tab.id === 'supply-chain' ? null : h('h2', {}, tab.label),
-      ...sections[tab.id](unit, content),
+      ...sections[tab.id](unit, content, tab),
     ),
   );
+}
+
+/** unit.video: a silent loop over the big photo (skipped when the viewer prefers less motion). */
+function backgroundVideo(src: string): HTMLVideoElement | null {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const video = h('video', {
+    class: 'unit-photo unit-video',
+    playsinline: true,
+    loop: true,
+    'aria-hidden': 'true',
+  });
+  // Browsers only autoplay muted video, and they check the property, not the attribute.
+  video.muted = true;
+  video.autoplay = true;
+  video.src = src;
+  return video;
 }
 
 export const unitPage: Page = (content, params) => {
@@ -165,6 +203,7 @@ export const unitPage: Page = (content, params) => {
     'section',
     { class: `unit-stage${active ? ' has-tab' : ''}` },
     h('img', { src: unit.photo, alt: `${unit.title} building`, class: 'unit-photo' }),
+    unit.video ? backgroundVideo(unit.video) : null,
     unit.photoCaption ? h('span', { class: 'photo-caption' }, unit.photoCaption) : null,
     h('div', { class: 'unit-heading' }, h('h1', {}, unit.title), h('p', {}, unit.subtitle)),
     tabs,

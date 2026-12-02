@@ -53,7 +53,7 @@
         "path": "/gallery"
       },
       {
-        "label": "Marico",
+        "label": "JV Partner",
         "path": "/marico"
       }
     ],
@@ -363,6 +363,7 @@
       "subtitle": "Stick packs, coffee, beverages and chocolate",
       "summary": "KJS India’s facility in IDA Pashamylaram, Telangana.",
       "photo": "/media/units/unit-1-front.jpg",
+      "video": "/media/video/unit-1-loop.mp4",
       "stats": [
         {
           "value": "0.9–3 g",
@@ -402,11 +403,15 @@
       "tabs": [
         {
           "id": "customers",
-          "label": "Customers"
+          "label": "Customers",
+          "showAllLabel": "View more",
+          "showLessLabel": "Show less"
         },
         {
           "id": "products",
-          "label": "Products"
+          "label": "Products",
+          "showAllLabel": "Show all",
+          "showLessLabel": "Show less"
         },
         {
           "id": "about",
@@ -484,16 +489,14 @@
       ],
       "tabs": [
         {
-          "id": "products",
-          "label": "Products"
-        },
-        {
           "id": "about",
           "label": "About"
         },
         {
-          "id": "supply-chain",
-          "label": "Supply Chain"
+          "id": "products",
+          "label": "Products",
+          "showAllLabel": "Show all",
+          "showLessLabel": "Show less"
         },
         {
           "id": "machinery",

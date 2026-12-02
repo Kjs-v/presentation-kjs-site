@@ -2546,6 +2546,9 @@ main > * {
   main {
     padding-top: 0 !important;
   }
+  .unit-video {
+    display: none;
+  }
   .unit-stage,
   .unit-stage.has-tab {
     min-height: 0;
@@ -2600,12 +2603,12 @@ main > * {
   }
 }
 
-/* Unit products: one row of packs, then "Show all" (everything shows when printed) */
+/* Unit products / customers: one row per group, then "Show all" (everything shows when printed) */
 .show-all-row {
   margin-top: 14px;
 }
 @media screen {
-  .tile.folded {
+  .folded {
     display: none;
   }
 }

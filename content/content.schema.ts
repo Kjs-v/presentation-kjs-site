@@ -216,6 +216,9 @@ export const unitSchema = z.object({
   subtitle: z.string().describe('Subtitle'),
   summary: z.string().describe('Summary'),
   photo: mediaPath.describe('Big photo'),
+  video: mediaPath
+    .optional()
+    .describe('Optional: short silent video that loops over the big photo (mp4; the photo shows while it loads and in the PDF)'),
   photoCaption: z.string().optional().describe("Label on the photo, e.g. Architect's render"),
   mapUrl: url.optional().describe('Google Maps link to this unit'),
   tabs: z
@@ -226,6 +229,16 @@ export const unitSchema = z.object({
         url: url
           .optional()
           .describe('Optional: open this web address in a new tab instead of showing the section'),
+        showAllLabel: z
+          .string()
+          .optional()
+          .describe(
+            'Optional (Products / Customers): show one row per group, with this button to open the rest',
+          ),
+        showLessLabel: z
+          .string()
+          .optional()
+          .describe('Optional (Products / Customers): button that folds a group back to one row'),
       }),
     )
     .describe('Buttons over the photo (in order). Remove one to hide that section.'),
