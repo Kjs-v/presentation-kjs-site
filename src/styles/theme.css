@@ -591,6 +591,50 @@ main > * {
   z-index: -2;
   background: linear-gradient(0deg, var(--c-bg) 0%, transparent 22%), var(--c-hero-overlay);
 }
+/* Unit video: faint "Watch full screen" button, bottom right; sharpens as the pointer nears it (--near, 0 to 1) */
+.video-fullscreen {
+  --near: 0;
+  position: absolute;
+  right: clamp(16px, 3vw, 48px);
+  bottom: clamp(16px, 3vw, 40px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #ffffff66;
+  border-radius: 999px;
+  background: #0000004d;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  opacity: calc(0.5 + 0.5 * var(--near));
+  filter: blur(calc((1 - var(--near)) * 1.2px));
+  transform: scale(calc(1 + 0.06 * var(--near)));
+  transition:
+    opacity 0.2s,
+    filter 0.2s,
+    transform 0.2s;
+}
+.video-fullscreen:hover,
+.video-fullscreen:focus-visible {
+  --near: 1;
+  background: #000000a6;
+}
+.video-fullscreen .icon {
+  width: 20px;
+  height: 20px;
+}
+.unit-video:fullscreen {
+  object-fit: contain;
+  background: #000;
+}
+@media print {
+  .video-fullscreen {
+    display: none;
+  }
+}
 /* ---------- Home: clients, turning packs, key figures ---------- */
 .home-hero {
   position: relative;

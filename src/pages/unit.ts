@@ -172,6 +172,58 @@ function backgroundVideo(src: string): HTMLVideoElement | null {
   return video;
 }
 
+type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
+/**
+ * The background video, plus (when unit.videoFullscreenLabel is set) a button at the bottom right that plays it
+ * full screen. The button stays faint and slightly blurred, and sharpens as the pointer comes near it.
+ */
+function addVideo(stage: HTMLElement, src: string, label: string | undefined): void {
+  let video = backgroundVideo(src) as FullscreenVideo | null;
+  if (video) stage.prepend(video);
+  stage.prepend(stage.querySelector('img.unit-photo')!); // the photo stays underneath the video
+  if (!label) return;
+
+  const button = h('button', {
+    type: 'button',
+    class: 'video-fullscreen',
+    'aria-label': label,
+    title: label,
+  });
+  button.append(icon('maximize'), h('span', {}, label));
+  button.addEventListener('click', () => {
+    if (!video) {
+      // Reduced-motion viewers have no background video; make one only when they ask for it.
+      video = h('video', {
+        class: 'unit-photo unit-video',
+        playsinline: true,
+        loop: true,
+      }) as FullscreenVideo;
+      video.muted = true;
+      video.src = src;
+      stage.insertBefore(video, stage.querySelector('img.unit-photo')!.nextSibling);
+    }
+    video.controls = true;
+    void video.play().catch(() => {});
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => (video!.controls = false));
+    else video.webkitEnterFullscreen?.(); // iPhone Safari
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (video && document.fullscreenElement !== video) video.controls = false;
+  });
+
+  // 0 = far away, 1 = on the button. Drives opacity and blur in the CSS (--near).
+  stage.addEventListener('pointermove', (e) => {
+    const r = button.getBoundingClientRect();
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+    const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+    const near = 1 - Math.min(Math.hypot(dx, dy) / 320, 1);
+    button.style.setProperty('--near', near.toFixed(2));
+  });
+  stage.addEventListener('pointerleave', () => button.style.setProperty('--near', '0'));
+  stage.append(button);
+}
+
 export const unitPage: Page = (content, params) => {
   const unit = content.units.find((u) => u.id === params.unitId);
   if (!unit) return notFoundPage(content, params);
@@ -203,11 +255,11 @@ export const unitPage: Page = (content, params) => {
     'section',
     { class: `unit-stage${active ? ' has-tab' : ''}` },
     h('img', { src: unit.photo, alt: `${unit.title} building`, class: 'unit-photo' }),
-    unit.video ? backgroundVideo(unit.video) : null,
     unit.photoCaption ? h('span', { class: 'photo-caption' }, unit.photoCaption) : null,
     h('div', { class: 'unit-heading' }, h('h1', {}, unit.title), h('p', {}, unit.subtitle)),
     tabs,
   );
+  if (unit.video) addVideo(stage, unit.video, unit.videoFullscreenLabel);
 
   const panel = active ? unitPanel(unit, active, content) : null;
 

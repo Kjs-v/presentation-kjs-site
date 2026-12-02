@@ -219,6 +219,10 @@ export const unitSchema = z.object({
   video: mediaPath
     .optional()
     .describe('Optional: short silent video that loops over the big photo (mp4; the photo shows while it loads and in the PDF)'),
+  videoFullscreenLabel: z
+    .string()
+    .optional()
+    .describe('Optional: button at the bottom right that plays the video full screen, e.g. Watch full screen'),
   photoCaption: z.string().optional().describe("Label on the photo, e.g. Architect's render"),
   mapUrl: url.optional().describe('Google Maps link to this unit'),
   tabs: z

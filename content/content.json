@@ -364,6 +364,7 @@
       "summary": "KJS India’s facility in IDA Pashamylaram, Telangana.",
       "photo": "/media/units/unit-1-front.jpg",
       "video": "/media/video/unit-1-loop.mp4",
+      "videoFullscreenLabel": "Watch full screen",
       "stats": [
         {
           "value": "0.9–3 g",
@@ -2168,9 +2169,9 @@
     ]
   },
   "marico": {
-    "pageTitle": "Marico",
+    "pageTitle": "JV Partner",
     "lock": {
-      "title": "KJS India × Marico",
+      "title": "KJS India × JV Partner",
       "text": "Enter the 4-digit code to open the presentation.",
       "error": "That code is not right. Please try again.",
       "pinLength": 4,
