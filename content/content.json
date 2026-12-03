@@ -2244,7 +2244,49 @@
       "comingSoon": "The market deck is being finalised and will appear here shortly."
     },
     "deck": {
-      "slides": []
+      "slides": [
+        {
+          "image": "/media/jv-partner/slide-01.webp",
+          "alt": "KJS India × JV Partner. Joint venture proposal, 2026. We make it. Together, we scale it."
+        },
+        {
+          "image": "/media/jv-partner/slide-02.webp",
+          "alt": "Chocolate and wafers market share: Mondelez 55%, Nestlé 17%, other brands 23%. Mondelez and Nestlé together hold 72%; the No. 3 player holds 3–5%."
+        },
+        {
+          "image": "/media/jv-partner/slide-03.webp",
+          "alt": "Biscuits market share, FY25: Britannia 32%, Parle 29%, ITC 11%, everyone else 28%. Two companies bake 61%; no one behind ITC holds more than about 3%."
+        },
+        {
+          "image": "/media/jv-partner/slide-04.webp",
+          "alt": "India protein bar market, USD million: about 103 in 2020 (estimate) and 130 in 2025, growing about 4.7% a year to 201 by 2034. Protein bars are about 2.8% the size of India's confectionery market."
+        },
+        {
+          "image": "/media/jv-partner/slide-05.webp",
+          "alt": "Protein bars: who came in, and when. RiteBite from 2003 (bought by Zydus in 2024), Yoga Bar from 2014 (bought by ITC, 2023–26), The Whole Truth from 2019. The No. 1 seat is open for KJS and the JV partner."
+        },
+        {
+          "image": "/media/jv-partner/slide-06.webp",
+          "alt": "Protein bars: who is No. 1? No one owns it yet."
+        },
+        {
+          "image": "/media/jv-partner/slide-07.webp",
+          "alt": "Gummies: a USD 440–860 million market in 2025, forecast to grow 15–16% a year, to about USD 1.8 billion by 2030."
+        },
+        {
+          "image": "/media/jv-partner/slide-08.webp",
+          "alt": "Gummies: many brands, no clear leader. Multivitamins are 46% of sales and children 60% of buyers; many brands outsource production."
+        },
+        {
+          "image": "/media/jv-partner/slide-09.webp",
+          "alt": "Why a JV partner: the same growth target about 3 years sooner, around 2029 instead of 2032."
+        },
+        {
+          "image": "/media/jv-partner/slide-10.webp",
+          "alt": "Thank you. Email contact@kjsindia.com, phone +91 97037 35666, plant at IDA Pashamylaram, Hyderabad."
+        }
+      ],
+      "pdf": "/media/jv-partner/kjs-india-x-jv-partner.pdf"
     }
   },
   "slides": [
