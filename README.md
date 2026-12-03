@@ -35,7 +35,7 @@ npm run dev             # http://localhost:5173
 │   ├── layout.ts           Header and footer
 │   ├── components.ts       Shared pieces: stats, cards, photo tiles
 │   ├── widgets/            notes.ts, orbit.ts (rotating products), product-dialog.ts, colour-menu.ts, download.ts (Download PDF)
-│   ├── pages/              One file per page (home, about, unit, gallery, products, show, promoters, supply-chain, marico + marico-film)
+│   ├── pages/              One file per page (home, about, unit, gallery, products, show, supply-chain, jv-partner)
 │   ├── lib/
 │   │   ├── content.ts      loadContent(): the ONLY way pages get content
 │   │   ├── router.ts       Small client-side router
@@ -100,6 +100,7 @@ On narrow screens the links fold into a Menu button.
 | `/gallery`, `/gallery/machinery`, `/gallery/products`  | Gallery: videos and photos, with section buttons next to the title (`gallery.tabs`). Machinery shows every unit's machines; Products holds the old Products page (orbiting best sellers, then the full catalogue; text in `productsPage`). `/products` redirects here, `/about` redirects home.                                                                                                                               |
 | `/supply-chain`                                        | Supply Chain: a 3D scene (Three.js, loaded only on this page) of the Unit 1 dock, then trucks to every city on an India map, in chapters (← → or clicker, P = pause). Everything is in `supplyChain` in content.json; the outline is `/media/maps/india-outline.svg` (official Indian boundary from Natural Earth 1:10m, India point of view: all of Jammu and Kashmir and Ladakh, plus Andaman and Nicobar and Lakshadweep). |
 | `/show`                                                | Slide deck (← → or clicker)                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `/jvpartner`                                           | JV Partner pitch: a PIN screen, then the market deck (one picture per slide in `marico.deck`, ← → or clicker, F = full screen, PDF download). `/marico` redirects here.                                                                                                                                                                                                                                                       |
 
 **Unit buttons:** to add, remove or reorder them, edit that unit's `tabs` in content.json.
 For a new kind of section, add its id to `unitTabIds` in the schema and a renderer in `src/pages/unit.ts`.

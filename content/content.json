@@ -37,6 +37,10 @@
     ],
     "nav": [
       {
+        "label": "KJS India",
+        "path": "/about"
+      },
+      {
         "label": "Unit 1",
         "path": "/unit-1"
       },
@@ -45,16 +49,12 @@
         "path": "/unit-2"
       },
       {
-        "label": "Promoter Profile",
-        "path": "/promoter-profile"
-      },
-      {
         "label": "Gallery",
         "path": "/gallery"
       },
       {
         "label": "JV Partner",
-        "path": "/marico"
+        "path": "/jvpartner"
       }
     ],
     "partners": [
@@ -115,7 +115,7 @@
             "scrim": "#ffffffe6",
             "heroOverlay": "none",
             "heroText": "#16213a",
-            "heroMuted": "#34405a",
+            "heroMuted": "#ffffff",
             "heroShadow": "none",
             "menuRing": "#16213a24",
             "menuGlow": "#f4b95259",
@@ -143,7 +143,7 @@
             "scrim": "#13286ecc",
             "heroOverlay": "none",
             "heroText": "#ffffff",
-            "heroMuted": "#e3e9ff",
+            "heroMuted": "#ffffff",
             "heroShadow": "0 3px 0 #0f2366",
             "menuRing": "#ffffff38",
             "menuGlow": "#f4b9526b",
@@ -349,6 +349,80 @@
       }
     ]
   },
+  "about": {
+    "eyebrow": "About us",
+    "title": "KJS India",
+    "intro": "From a Mondelez plant to a contract-manufacturing partner for global brands.",
+    "colours": {
+      "left": "#f3ebdc",
+      "right": "#0b1733",
+      "accent": "#f2b43c"
+    },
+    "fonts": {
+      "heading": "Cinzel, Georgia, serif",
+      "body": "Montserrat, \"Segoe UI\", Arial, sans-serif",
+      "googleFonts": ["Cinzel", "Montserrat"]
+    },
+    "sections": [
+      {
+        "label": "01 · Before 2020",
+        "title": "Our roots",
+        "text": "KJS India Private Limited was formerly a 100% subsidiary of Mondelez Asia Pacific Pte Ltd, Singapore, and Kraft Foods International Services LLC, USA. In 2020 we acquired it with one vision: contract manufacturing.",
+        "media": {
+          "kind": "photo",
+          "image": "/media/units/unit-1-before-2020.jpg",
+          "alt": "The plant at IDA Pashamylaram, Hyderabad",
+          "focus": "30% 55%"
+        }
+      },
+      {
+        "label": "02 · 2020",
+        "title": "Unit 1",
+        "text": "Stick packs, coffee, beverages and chocolate at IDA Pashamylaram, Hyderabad.",
+        "media": {
+          "kind": "photo",
+          "image": "/media/units/unit-1-aerial.jpg",
+          "alt": "Aerial view of Unit 1 at IDA Pashamylaram, Hyderabad"
+        },
+        "link": {
+          "label": "Explore Unit 1",
+          "path": "/unit-1"
+        }
+      },
+      {
+        "label": "03 · 2020 – present",
+        "title": "Clients of Unit 1",
+        "text": "Global brands trust Unit 1 with their products, and the plant runs close to full.",
+        "media": {
+          "kind": "clients",
+          "hubLabel": "Unit 1"
+        },
+        "stat": {
+          "value": "95%",
+          "label": "of the capacity utilised"
+        },
+        "link": {
+          "label": "See our clients",
+          "path": "/unit-1/customers"
+        }
+      },
+      {
+        "label": "04 · 2026",
+        "title": "Unit 2",
+        "text": "Much bigger, much better. Chocolate, biscuits, wafers and cakes at Thogarpally, Sangareddy. Target: aggressive market entry.",
+        "media": {
+          "kind": "photo",
+          "image": "/media/units/unit-2-front.jpg",
+          "alt": "Unit 2 building with the KJS India sign",
+          "focus": "32% 50%"
+        },
+        "link": {
+          "label": "Explore Unit 2",
+          "path": "/unit-2"
+        }
+      }
+    ]
+  },
   "productsPage": {
     "title": "Our products",
     "rotationSeconds": 60,
@@ -360,7 +434,7 @@
     {
       "id": "unit-1",
       "title": "Unit 1",
-      "subtitle": "Stick packs, coffee, beverages and chocolate",
+      "subtitle": "Stick packs, coffee, beverages and more…",
       "summary": "KJS India’s facility in IDA Pashamylaram, Telangana.",
       "photo": "/media/units/unit-1-front.jpg",
       "video": "/media/video/unit-1-loop.mp4",
@@ -500,7 +574,6 @@
           "label": "Machinery"
         }
       ],
-      "photoCaption": "Architect's render",
       "mapUrl": "https://maps.app.goo.gl/GwRwJjr43Kw8SSiF9"
     }
   ],
@@ -2149,25 +2222,6 @@
       "order": 3
     }
   ],
-  "promoters": {
-    "eyebrow": "Promoter Profile",
-    "title": "The people behind KJS India",
-    "intro": "Placeholder: a short introduction to the promoters will be added here.",
-    "people": [
-      {
-        "name": "Promoter name 1 (to be added)",
-        "role": "Role (to be added)",
-        "bio": "Placeholder: profile text will be added here.",
-        "highlights": ["Highlight (to be added)", "Highlight (to be added)"]
-      },
-      {
-        "name": "Promoter name 2 (to be added)",
-        "role": "Role (to be added)",
-        "bio": "Placeholder: profile text will be added here.",
-        "highlights": ["Highlight (to be added)", "Highlight (to be added)"]
-      }
-    ]
-  },
   "marico": {
     "pageTitle": "JV Partner",
     "lock": {
@@ -2178,225 +2232,20 @@
       "pinHash": "c7f4f146491d27eed1cd4d422c9b3fec37006c606b17dabbfebef85845f3cbc1"
     },
     "labels": {
-      "stage": "Animated presentation: KJS India's machinery, products and packaging, handed to Marico's Modern Trade and General Trade network across India.",
+      "stage": "Market deck: KJS India × JV Partner",
       "back": "‹ Back",
       "next": "Next ›",
-      "play": "Play",
-      "pause": "Pause",
-      "restart": "Restart",
       "fullScreen": "Full screen",
       "exitFullScreen": "Exit full screen",
-      "autoAdvance": "Auto-advance",
-      "scene": "Scene",
+      "slide": "Slide",
       "of": "of",
       "downloadPdf": "Download PDF",
-      "downloadPpt": "Download PowerPoint",
-      "preparing": "Preparing…",
-      "downloadFailed": "Download failed. Please try again.",
-      "fileName": "KJS-India-x-Marico"
+      "fileName": "KJS-India-x-JV-Partner",
+      "comingSoon": "The market deck is being finalised and will appear here shortly."
     },
-    "scenes": [
-      {
-        "kind": "title",
-        "rail": "Title",
-        "seconds": 7,
-        "eyebrow": "Trusted Co-Manufacturing Partner",
-        "headline": "We Manufacture, You Deliver.",
-        "subtitle": "Prepared for Marico"
-      },
-      {
-        "kind": "machinery",
-        "rail": "Investment",
-        "seconds": 12,
-        "eyebrow": "01 · Investment",
-        "title": "₹160 crore+ in new machinery",
-        "line": "New manufacturing assets at KJS India, Hyderabad, built for scale.",
-        "stats": [
-          {
-            "value": "₹160 Cr+",
-            "label": "machinery investment"
-          }
-        ],
-        "groups": [
-          {
-            "count": 40,
-            "label": "packaging lines"
-          },
-          {
-            "count": 8,
-            "label": "ball mills"
-          },
-          {
-            "count": 4,
-            "label": "premixing systems"
-          },
-          {
-            "count": 10,
-            "label": "blenders"
-          }
-        ]
-      },
-      {
-        "kind": "range",
-        "rail": "Range",
-        "seconds": 10,
-        "eyebrow": "02 · Product range",
-        "title": "Five product families, one plant",
-        "line": "Coffee, nutrition, confectionery, and dry and wet products.",
-        "items": [
-          {
-            "name": "Coffee",
-            "icon": "coffee"
-          },
-          {
-            "name": "Nutrition",
-            "icon": "nutrition"
-          },
-          {
-            "name": "Confectionery",
-            "icon": "confectionery"
-          },
-          {
-            "name": "Dry products",
-            "icon": "dry"
-          },
-          {
-            "name": "Wet products",
-            "icon": "wet"
-          }
-        ]
-      },
-      {
-        "kind": "products",
-        "rail": "Products",
-        "seconds": 14,
-        "eyebrow": "03 · Our products",
-        "title": "Packs we make every day",
-        "line": "A few of our best sellers. Point at a pack to stop the turn and see its name.",
-        "heading": "Our best sellers",
-        "rotationSeconds": 40
-      },
-      {
-        "kind": "packaging",
-        "rail": "Packaging",
-        "seconds": 11,
-        "eyebrow": "04 · Packaging",
-        "title": "From 0.4 g to 25 kg",
-        "line": "Stick packs, wafer bars, jars, tins and bulk, from single-serve to large packs.",
-        "stats": [
-          {
-            "value": "0.4 g",
-            "label": "smallest pack"
-          },
-          {
-            "value": "25 kg",
-            "label": "largest pack"
-          }
-        ],
-        "readoutLabel": "PACK SIZE",
-        "rangeLabel": "0.4 – 25 kg",
-        "minGrams": 0.4,
-        "maxGrams": 25000,
-        "packs": [
-          {
-            "label": "Stick packs",
-            "grams": 2,
-            "shape": "stick"
-          },
-          {
-            "label": "Wafer bars",
-            "grams": 20,
-            "shape": "bar"
-          },
-          {
-            "label": "Jars",
-            "grams": 250,
-            "shape": "jar"
-          },
-          {
-            "label": "Tins",
-            "grams": 1500,
-            "shape": "tin"
-          },
-          {
-            "label": "Bulk",
-            "grams": 25000,
-            "shape": "bulk"
-          }
-        ]
-      },
-      {
-        "kind": "steps",
-        "rail": "End-to-end",
-        "seconds": 12,
-        "eyebrow": "05 · End-to-end",
-        "title": "Every step, under one roof",
-        "line": "Production, quality, packaging, warehousing and dispatch, all run by KJS India.",
-        "steps": ["Production", "Quality", "Packaging", "Warehousing", "Dispatch"]
-      },
-      {
-        "kind": "clients",
-        "rail": "Proven",
-        "seconds": 11,
-        "eyebrow": "06 · Proven",
-        "title": "Already manufacturing for leading brands",
-        "line": "KJS India makes products today for Nestlé, Hindustan Unilever, Mayora and more.",
-        "first": ["Nestlé", "Unilever", "Mayora"],
-        "more": ["Dr. Reddy’s", "Continental Coffee", "Sleepy Owl Coffee"],
-        "captions": {
-          "Unilever": "Hindustan Unilever"
-        }
-      },
-      {
-        "kind": "handover",
-        "rail": "Partnership",
-        "seconds": 11,
-        "eyebrow": "07 · The partnership",
-        "title": "KJS makes it. Marico takes it to market.",
-        "line": "KJS India as the manufacturing backbone. Marico's existing Modern Trade and General Trade network for distribution.",
-        "makerLabel": "Manufacturing",
-        "partnerName": "MARICO",
-        "partnerLabel": "Distribution network",
-        "shopSign": "SUPERMARKET",
-        "channels": [
-          {
-            "name": "Modern Trade",
-            "sub": "Supermarkets and chains"
-          },
-          {
-            "name": "General Trade",
-            "sub": "Neighbourhood stores"
-          }
-        ]
-      },
-      {
-        "kind": "map",
-        "rail": "India",
-        "seconds": 13,
-        "eyebrow": "08 · Across India",
-        "title": "From KJS to shelves across India",
-        "line": "Dispatched by road from Hyderabad into Marico's network in every region.",
-        "originLabel": "KJS India, Hyderabad",
-        "counters": [
-          {
-            "value": 8,
-            "suffix": "+",
-            "label": "cities reached"
-          },
-          {
-            "value": 5,
-            "suffix": "+",
-            "label": "regions"
-          },
-          {
-            "value": 7685,
-            "suffix": "+",
-            "label": "km of routes"
-          }
-        ],
-        "note": "Routes are illustrative"
-      }
-    ]
+    "deck": {
+      "slides": []
+    }
   },
   "slides": [
     {

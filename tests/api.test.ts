@@ -229,22 +229,19 @@ describe('media', () => {
 
   it('refuses to delete a file that content still uses', async () => {
     const [file] = (await call('GET', '/api/admin/media', { cookie: editor })).data.media;
-    const promoters = (await call('GET', '/api/admin/sections/promoters', { cookie: editor })).data;
-    const saved = await call('PUT', '/api/admin/sections/promoters', {
+    const certs = (await call('GET', '/api/admin/sections/certifications', { cookie: editor })).data;
+    const saved = await call('PUT', '/api/admin/sections/certifications', {
       cookie: editor,
       body: {
-        data: {
-          ...promoters.draft,
-          people: [{ ...promoters.draft.people[0], photo: url }, ...promoters.draft.people.slice(1)],
-        },
-        version: promoters.version,
+        data: [{ ...certs.draft[0], image: url }, ...certs.draft.slice(1)],
+        version: certs.version,
       },
     });
     expect(saved.status).toBe(200);
     const blocked = await call('DELETE', `/api/admin/media/${file.id}`, { cookie: editor });
     expect(blocked.status).toBe(409);
-    expect(blocked.data.details.usedIn).toEqual(['promoters']);
-    await call('POST', '/api/admin/sections/promoters/discard', { cookie: editor });
+    expect(blocked.data.details.usedIn).toEqual(['certifications']);
+    await call('POST', '/api/admin/sections/certifications/discard', { cookie: editor });
     expect((await call('DELETE', `/api/admin/media/${file.id}`, { cookie: editor })).status).toBe(200);
   });
 

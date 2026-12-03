@@ -23,7 +23,7 @@ describe('requests the router must survive', () => {
   });
 
   it('answers 404 for a section the site no longer has', async () => {
-    expect((await call('GET', '/api/admin/sections/about', { cookie: admin })).status).toBe(404);
+    expect((await call('GET', '/api/admin/sections/promoters', { cookie: admin })).status).toBe(404);
     expect((await call('GET', '/api/admin/sections/__proto__', { cookie: admin })).status).toBe(404);
   });
 

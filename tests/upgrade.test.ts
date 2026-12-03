@@ -61,11 +61,11 @@ describe('db:upgrade', () => {
   it('adds a new section and removes one the site no longer has', async () => {
     const marico = await row('marico');
     await db().delete(schema.sections).where(eq(schema.sections.key, 'marico'));
-    await db().insert(schema.sections).values({ key: 'about', draft: {}, published: {} });
+    await db().insert(schema.sections).values({ key: 'promoters', draft: {}, published: {} });
     const report = await upgradeDatabase(site);
-    expect(report.removed).toEqual(['about']);
+    expect(report.removed).toEqual(['promoters']);
     expect(report.changes).toEqual([{ key: 'marico', why: 'added' }]);
-    expect(await row('about')).toBeUndefined();
+    expect(await row('promoters')).toBeUndefined();
     expect((await row('marico')).published).toEqual(marico.published);
   });
 

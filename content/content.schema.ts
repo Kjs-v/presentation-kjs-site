@@ -218,11 +218,15 @@ export const unitSchema = z.object({
   photo: mediaPath.describe('Big photo'),
   video: mediaPath
     .optional()
-    .describe('Optional: short silent video that loops over the big photo (mp4; the photo shows while it loads and in the PDF)'),
+    .describe(
+      'Optional: short silent video that loops over the big photo (mp4; the photo shows while it loads and in the PDF)',
+    ),
   videoFullscreenLabel: z
     .string()
     .optional()
-    .describe('Optional: button at the bottom right that plays the video full screen, e.g. Watch full screen'),
+    .describe(
+      'Optional: button at the bottom right that plays the video full screen, e.g. Watch full screen',
+    ),
   photoCaption: z.string().optional().describe("Label on the photo, e.g. Architect's render"),
   mapUrl: url.optional().describe('Google Maps link to this unit'),
   tabs: z
@@ -321,24 +325,6 @@ export const certificationSchema = z.object({
   image: mediaPath.optional().describe('Certificate or logo image (optional)'),
   units: z.array(slug).min(1).describe('Units it covers (unit ids)'),
   order: z.number().int().describe('Display order'),
-});
-
-/** Promoter Profile page ("/promoter-profile"): the people behind the company. */
-export const promotersSchema = z.object({
-  eyebrow: z.string().describe('Small text above the title'),
-  title: z.string().describe('Title'),
-  intro: z.string().describe('Text under the title'),
-  people: z
-    .array(
-      z.object({
-        name: z.string().describe('Name'),
-        role: z.string().describe('Role, e.g. Managing Director'),
-        photo: mediaPath.optional().describe('Photo (optional; initials are shown without one)'),
-        bio: z.string().describe('Profile'),
-        highlights: z.array(z.string()).describe('Key points (experience, achievements)'),
-      }),
-    )
-    .describe('Promoters'),
 });
 
 /** Supply Chain (Unit 2 → Supply Chain): a 3D scene of the dispatch dock, then trucks driving across an India map. */
@@ -445,134 +431,67 @@ export const supplyChainSchema = z.object({
     .describe('Words used on the page'),
 });
 
-/**
- * Marico pitch ("/marico"): a PIN screen, then an animated 16:9 film, scene by scene, with PDF / PowerPoint download.
- * Each scene `kind` has its own animation (src/pages/marico-film.ts); the words and numbers come from here.
- */
-const filmCaption = {
-  rail: z.string().describe('Short name on the progress bar and in the controls'),
-  seconds: z.number().min(3).max(60).describe('How long the scene plays before moving on (seconds)'),
-  eyebrow: z.string().optional().describe('Small text above the caption title, e.g. 01 · Investment'),
-  title: z.string().optional().describe('Caption title (bottom left of the film)'),
-  line: z.string().optional().describe('Caption text under the title'),
-  stats: z
+/** KJS India ("/about", header link "KJS India"): the company story in sections that zig-zag across a curved line. */
+const hexColour = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'A colour like #f2b43c');
+export const aboutSchema = z.object({
+  eyebrow: z.string().describe('Small text above the title'),
+  title: z.string().describe('Title'),
+  intro: z.string().describe('Text under the title'),
+  colours: z
+    .object({
+      left: hexColour.describe('Left side (light)'),
+      right: hexColour.describe('Right side (dark)'),
+      accent: hexColour.describe('Curved line and highlights'),
+    })
+    .describe('Page colours'),
+  fonts: z
+    .object({
+      heading: z.string().describe('Title font (CSS font-family)'),
+      body: z.string().describe('Text font (CSS font-family)'),
+      googleFonts: z.array(z.string()).describe('Google Fonts to load for this page (names)'),
+    })
+    .describe('Page fonts'),
+  sections: z
     .array(
-      z.object({ value: z.string().describe('Value, e.g. ₹160 Cr+'), label: z.string().describe('Label') }),
+      z.object({
+        label: z.string().describe('Small label above the title, e.g. 01 · 2020'),
+        title: z.string().describe('Title'),
+        text: z.string().describe('Text'),
+        media: z
+          .discriminatedUnion('kind', [
+            z.object({
+              kind: z.literal('photo'),
+              image: mediaPath.describe('Photo (shown in a circle)'),
+              alt: z.string().describe('What the photo shows'),
+              focus: z
+                .string()
+                .optional()
+                .describe('Which part stays in the circle, e.g. 30% 50% (left-right, top-bottom)'),
+            }),
+            z.object({
+              kind: z.literal('clients'),
+              hubLabel: z.string().describe('Text in the middle of the turning client logos'),
+            }),
+          ])
+          .describe('Circle: a photo, or the client logos (from Site settings → partners) turning'),
+        stat: z
+          .object({ value: z.string().describe('Big number, e.g. 95%'), label: z.string().describe('Label') })
+          .optional()
+          .describe('Big number (optional)'),
+        link: z
+          .object({ label: z.string().describe('Link text'), path: sitePath.describe('Page it opens') })
+          .optional()
+          .describe('Link under the text (optional)'),
+      }),
     )
-    .optional()
-    .describe('Figures in the caption'),
-};
-const filmSceneSchema = z.discriminatedUnion('kind', [
-  z.object({
-    ...filmCaption,
-    kind: z.literal('title'),
-    eyebrow: z.string().describe('Small text above the headline'),
-    headline: z.string().describe('Big headline'),
-    subtitle: z.string().describe('Text under the headline'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('machinery'),
-    groups: z
-      .array(
-        z.object({
-          count: z.number().int().min(1).max(60).describe('How many'),
-          label: z.string().describe('Label'),
-        }),
-      )
-      .length(4)
-      .describe('In order: packaging lines, ball mills, premixing systems, blenders'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('range'),
-    items: z
-      .array(
-        z.object({
-          name: z.string().describe('Name'),
-          icon: z.enum(['coffee', 'nutrition', 'confectionery', 'dry', 'wet']).describe('Picture'),
-        }),
-      )
-      .min(1)
-      .max(6)
-      .describe('Product families'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('products'),
-    heading: z.string().describe('Heading over the turning packs'),
-    rotationSeconds: z.number().min(10).max(600).describe('Seconds for one full turn (bigger = slower)'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('packaging'),
-    readoutLabel: z.string().describe('Small label over the weight readout, e.g. PACK SIZE'),
-    rangeLabel: z.string().describe('Readout shown once the scale is full, e.g. 0.4 – 25 kg'),
-    minGrams: z.number().positive().describe('Left end of the scale (grams)'),
-    maxGrams: z.number().positive().describe('Right end of the scale (grams)'),
-    packs: z
-      .array(
-        z.object({
-          label: z.string().describe('Label'),
-          grams: z.number().positive().describe('Where it sits on the scale (grams)'),
-          shape: z.enum(['stick', 'bar', 'jar', 'tin', 'bulk']).describe('Picture'),
-        }),
-      )
-      .min(1)
-      .describe('Pack formats on the scale'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('steps'),
-    steps: z
-      .array(z.string())
-      .length(5)
-      .describe('In order: production, quality, packaging, warehousing, dispatch'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('clients'),
-    first: z
-      .array(z.string())
-      .min(1)
-      .max(3)
-      .describe('Clients shown first, on the right (names from Client logos)'),
-    more: z.array(z.string()).max(3).describe('Clients added next, on the left (names from Client logos)'),
-    captions: z
-      .record(z.string(), z.string())
-      .optional()
-      .describe('Optional: name to print under a logo, by client name (e.g. Unilever → Hindustan Unilever)'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('handover'),
-    makerLabel: z.string().describe('Under the KJS factory, e.g. Manufacturing'),
-    partnerName: z.string().describe('Partner name on its card, e.g. MARICO'),
-    partnerLabel: z.string().describe('Under the partner card, e.g. Distribution network'),
-    partnerLogo: mediaPath.optional().describe('Optional: partner logo, shown instead of the name'),
-    channels: z
-      .array(z.object({ name: z.string().describe('Name'), sub: z.string().describe('Small text under it') }))
-      .length(2)
-      .describe('In order: Modern Trade (supermarket picture), General Trade (shop picture)'),
-    shopSign: z.string().describe('Sign on the supermarket picture'),
-  }),
-  z.object({
-    ...filmCaption,
-    kind: z.literal('map'),
-    originLabel: z.string().describe('Label next to the plant on the map'),
-    counters: z
-      .array(
-        z.object({
-          value: z.number().describe('Number counted up to'),
-          suffix: z.string().optional().describe('After the number, e.g. +'),
-          label: z.string().describe('Label'),
-        }),
-      )
-      .max(3)
-      .describe('Numbers counting up beside the map (cities, regions, km)'),
-    note: z.string().optional().describe('Small note in the corner, e.g. Routes are illustrative'),
-  }),
-]);
+    .min(1)
+    .describe('Sections, in order (photos alternate left and right)'),
+});
+
+/**
+ * JV Partner pitch ("/jvpartner"): a PIN screen, then the market deck, one picture per slide, with a PDF download.
+ * (Kept under the key "marico" so the database and any PIN saved in the admin page carry over.)
+ */
 export const maricoSchema = z.object({
   pageTitle: z.string().describe('Browser tab title'),
   lock: z.object({
@@ -587,25 +506,31 @@ export const maricoSchema = z.object({
   }),
   labels: z
     .object({
-      stage: z.string().describe('Description of the film for screen readers'),
+      stage: z.string().describe('Description of the deck for screen readers'),
       back: z.string().describe('Back button'),
       next: z.string().describe('Next button'),
-      play: z.string().describe('Play button'),
-      pause: z.string().describe('Pause button'),
-      restart: z.string().describe('Restart button'),
       fullScreen: z.string().describe('Full screen button'),
       exitFullScreen: z.string().describe('Exit full screen button'),
-      autoAdvance: z.string().describe('Auto-advance checkbox'),
-      scene: z.string().describe('Word before the scene number, e.g. Scene'),
-      of: z.string().describe('Word between scene numbers, e.g. of'),
-      downloadPdf: z.string().describe('Download as PDF button'),
-      downloadPpt: z.string().describe('Download as PowerPoint button'),
-      preparing: z.string().describe('Shown while a download is being made'),
-      downloadFailed: z.string().describe('Shown on the button for a few seconds if a download fails'),
-      fileName: z.string().describe('Downloaded file name, without .pdf / .pptx'),
+      slide: z.string().describe('Word before the slide number, e.g. Slide'),
+      of: z.string().describe('Word between slide numbers, e.g. of'),
+      downloadPdf: z.string().describe('Download PDF button'),
+      fileName: z.string().describe('Downloaded file name, without .pdf'),
+      comingSoon: z.string().describe('Shown after the PIN while the deck has no slides yet'),
     })
     .describe('Words used on the page'),
-  scenes: z.array(filmSceneSchema).min(1).describe('Scenes, in order'),
+  deck: z
+    .object({
+      slides: z
+        .array(
+          z.object({
+            image: mediaPath.describe('Slide picture (16:9)'),
+            alt: z.string().describe('What the slide says, for screen readers'),
+          }),
+        )
+        .describe('Slides, in order (none yet: the coming-soon text is shown)'),
+      pdf: mediaPath.optional().describe('The whole deck as a PDF, for the Download button (optional)'),
+    })
+    .describe('The deck'),
 });
 
 /** Slides are a "discriminated union": each `kind` has its own fields. Add a new kind here to add a new slide layout. */
@@ -622,6 +547,7 @@ export const slideSchema = z.discriminatedUnion('kind', [
 export const contentSections = z.object({
   site: siteSchema.describe('Site settings'),
   home: homeSchema.describe('Home page'),
+  about: aboutSchema.describe('KJS India (about us)'),
   productsPage: productsPageSchema.describe('Products (in Gallery)'),
   units: z.array(unitSchema).describe('Units'),
   products: z.array(productSchema).describe('Products'),
@@ -630,8 +556,7 @@ export const contentSections = z.object({
   gallery: gallerySchema.describe('Gallery'),
   supplyChain: supplyChainSchema.describe('Supply chain'),
   certifications: z.array(certificationSchema).describe('Certifications'),
-  promoters: promotersSchema.describe('Promoter profile'),
-  marico: maricoSchema.describe('Marico pitch'),
+  marico: maricoSchema.describe('JV Partner pitch'),
   slides: z.array(slideSchema).describe('Presentation slides'),
 });
 
@@ -639,83 +564,68 @@ export type SectionKey = keyof typeof contentSections.shape;
 export const sectionKeys = Object.keys(contentSections.shape) as SectionKey[];
 
 /** The whole site: all sections, plus checks that span sections (e.g. a product must point at a real unit). */
-export const contentSchema = contentSections
-  .superRefine((c, ctx) => {
-    const themeIds = c.site.theme.palettes.map((p) => p.id);
-    if (!themeIds.includes(c.site.theme.default))
-      ctx.addIssue({
-        code: 'custom',
-        path: ['site', 'theme', 'default'],
-        message: `Unknown theme "${c.site.theme.default}"`,
-      });
-    const unitIds = new Set(c.units.map((u) => u.id));
-    const productIds = new Set(c.products.map((p) => p.id));
-    const checkUnit = (list: { unit: string }[], key: string) =>
-      list.forEach((item, i) => {
-        if (!unitIds.has(item.unit))
-          ctx.addIssue({ code: 'custom', path: [key, i, 'unit'], message: `Unknown unit "${item.unit}"` });
-      });
-    checkUnit(c.products, 'products');
-    checkUnit(c.clientPacks, 'clientPacks');
-    checkUnit(c.machinery, 'machinery');
-    const packIds = new Set(c.clientPacks.map((p) => p.id));
-    c.units.forEach((u, i) =>
-      u.productPacks?.packs.forEach((id, j) => {
-        if (!packIds.has(id))
-          ctx.addIssue({
-            code: 'custom',
-            message: `No client pack with id "${id}"`,
-            path: ['units', i, 'productPacks', 'packs', j],
-          });
-      }),
-    );
-    c.certifications.forEach((cert, i) =>
-      cert.units.forEach((u, j) => {
-        if (!unitIds.has(u))
-          ctx.addIssue({
-            code: 'custom',
-            path: ['certifications', i, 'units', j],
-            message: `Unknown unit "${u}"`,
-          });
-      }),
-    );
-    const cities = new Set(c.supplyChain.destinations.map((d) => d.city));
-    c.supplyChain.chapters.forEach((ch, i) =>
-      (ch.cities ?? []).forEach((city, j) => {
-        if (!cities.has(city))
-          ctx.addIssue({
-            code: 'custom',
-            path: ['supplyChain', 'chapters', i, 'cities', j],
-            message: `Unknown destination "${city}"`,
-          });
-      }),
-    );
-    const partnerNames = new Set(c.site.partners.map((p) => p.name));
-    c.marico.scenes.forEach((s, i) => {
-      if (s.kind !== 'clients') return;
-      (['first', 'more'] as const).forEach((key) =>
-        s[key].forEach((name, j) => {
-          if (!partnerNames.has(name))
-            ctx.addIssue({
-              code: 'custom',
-              path: ['marico', 'scenes', i, key, j],
-              message: `No client logo named "${name}"`,
-            });
-        }),
-      );
+export const contentSchema = contentSections.superRefine((c, ctx) => {
+  const themeIds = c.site.theme.palettes.map((p) => p.id);
+  if (!themeIds.includes(c.site.theme.default))
+    ctx.addIssue({
+      code: 'custom',
+      path: ['site', 'theme', 'default'],
+      message: `Unknown theme "${c.site.theme.default}"`,
     });
-    c.slides.forEach((s, i) => {
-      if (s.kind === 'products')
-        s.productIds.forEach((id, j) => {
-          if (!productIds.has(id))
-            ctx.addIssue({
-              code: 'custom',
-              path: ['slides', i, 'productIds', j],
-              message: `Unknown product "${id}"`,
-            });
+  const unitIds = new Set(c.units.map((u) => u.id));
+  const productIds = new Set(c.products.map((p) => p.id));
+  const checkUnit = (list: { unit: string }[], key: string) =>
+    list.forEach((item, i) => {
+      if (!unitIds.has(item.unit))
+        ctx.addIssue({ code: 'custom', path: [key, i, 'unit'], message: `Unknown unit "${item.unit}"` });
+    });
+  checkUnit(c.products, 'products');
+  checkUnit(c.clientPacks, 'clientPacks');
+  checkUnit(c.machinery, 'machinery');
+  const packIds = new Set(c.clientPacks.map((p) => p.id));
+  c.units.forEach((u, i) =>
+    u.productPacks?.packs.forEach((id, j) => {
+      if (!packIds.has(id))
+        ctx.addIssue({
+          code: 'custom',
+          message: `No client pack with id "${id}"`,
+          path: ['units', i, 'productPacks', 'packs', j],
         });
-    });
+    }),
+  );
+  c.certifications.forEach((cert, i) =>
+    cert.units.forEach((u, j) => {
+      if (!unitIds.has(u))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['certifications', i, 'units', j],
+          message: `Unknown unit "${u}"`,
+        });
+    }),
+  );
+  const cities = new Set(c.supplyChain.destinations.map((d) => d.city));
+  c.supplyChain.chapters.forEach((ch, i) =>
+    (ch.cities ?? []).forEach((city, j) => {
+      if (!cities.has(city))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['supplyChain', 'chapters', i, 'cities', j],
+          message: `Unknown destination "${city}"`,
+        });
+    }),
+  );
+  c.slides.forEach((s, i) => {
+    if (s.kind === 'products')
+      s.productIds.forEach((id, j) => {
+        if (!productIds.has(id))
+          ctx.addIssue({
+            code: 'custom',
+            path: ['slides', i, 'productIds', j],
+            message: `Unknown product "${id}"`,
+          });
+      });
   });
+});
 
 export type Content = z.infer<typeof contentSchema>;
 export type Site = Content['site'];
@@ -725,6 +635,6 @@ export type UnitTabId = (typeof unitTabIds)[number];
 export type GalleryTabId = (typeof galleryTabIds)[number];
 export type Slide = Content['slides'][number];
 export type SupplyChain = Content['supplyChain'];
-export type Marico = Content['marico'];
-export type FilmScene = Marico['scenes'][number];
+export type JvPartner = Content['marico'];
+export type About = Content['about'];
 export type Certification = Content['certifications'][number];

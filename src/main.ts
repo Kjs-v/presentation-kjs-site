@@ -7,29 +7,30 @@ import { header, footer, markCurrent } from './layout';
 import { notesPanel } from './widgets/notes';
 import { pageArrows } from './widgets/page-arrows';
 import { homePage } from './pages/home';
+import { aboutPage } from './pages/about';
 import { showPage } from './pages/show';
 import { unitPage } from './pages/unit';
 import { galleryPage } from './pages/gallery';
-import { promotersPage } from './pages/promoters';
-import { maricoPage } from './pages/marico';
+import { jvPartnerPage } from './pages/jv-partner';
 import { notFoundPage } from './pages/not-found';
 
 // Register routes here. Fixed paths first; the "/:unitId" catch-alls last.
 route('/', homePage);
+route('/about', aboutPage);
 route('/show', showPage);
 route('/gallery', galleryPage);
 route('/gallery/:tab', galleryPage);
-route('/promoter-profile', promotersPage);
-route('/marico', maricoPage);
-// Each unit opens on its main section: Unit 1 on Customers, Unit 2 on Products.
+route('/jvpartner', jvPartnerPage);
+// Each unit opens on its main section: Unit 1 on Customers, Unit 2 on About.
 redirect('/unit-1', '/unit-1/customers');
-redirect('/unit-2', '/unit-2/products');
+redirect('/unit-2', '/unit-2/about');
 // Pages that moved: Supply Chain is now a section of Unit 2; Unit 1's Clients is now Customers;
-// Products is now a Gallery tab; the About page was removed.
+// Products is now a Gallery tab; the JV Partner page moved to /jvpartner; Promoter Profile was removed.
 redirect('/products', '/gallery/products');
-redirect('/about', '/');
 redirect('/supply-chain', '/unit-2/supply-chain');
 redirect('/unit-1/clients', '/unit-1/customers');
+redirect('/marico', '/jvpartner');
+redirect('/promoter-profile', '/');
 route('/:unitId', unitPage);
 route('/:unitId/:tab', unitPage);
 
@@ -47,7 +48,7 @@ app.replaceChildren(header(content, notes.api), main, siteFooter, notes.element,
 const titles: Record<string, string> = Object.fromEntries([
   ...content.site.nav.map((n) => [n.path, n.label]),
   ['/show', 'Presentation'],
-  ['/marico', content.marico.pageTitle],
+  ['/jvpartner', content.marico.pageTitle],
 ]);
 onRoute((pathname) => {
   afterRoute();

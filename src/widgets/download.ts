@@ -1,7 +1,7 @@
 /**
  * "Download PDF" menu in the header.
  * - This page: the page on screen, laid out for paper (see the @media print rules in theme.css).
- * - Full company profile: every unit section, Promoter Profile and Gallery, one after another.
+ * - Full company profile: every unit section and Gallery, one after another.
  * Both use the browser's own "Save as PDF", so text stays sharp and searchable. All words come from site.menu.download.
  * The 3D supply-chain scene is saved as a still picture (canvases are swapped for an image while printing).
  */
@@ -9,7 +9,6 @@ import type { Content } from '../../content/content.schema';
 import { h } from '../lib/dom';
 import { icon } from '../lib/icons';
 import { galleryPage } from '../pages/gallery';
-import { promotersPage } from '../pages/promoters';
 import { supplyChainSummary } from '../pages/supply-chain';
 import { unitPage, unitPanel } from '../pages/unit';
 
@@ -24,13 +23,7 @@ function profileBook(content: Content): HTMLElement {
         : unitPanel(unit, tab, content),
     ),
   ]);
-  return h(
-    'div',
-    { id: 'print-book', 'aria-hidden': 'true' },
-    ...units,
-    chapter(promotersPage(content, {})),
-    chapter(galleryPage(content, {})),
-  );
+  return h('div', { id: 'print-book', 'aria-hidden': 'true' }, ...units, chapter(galleryPage(content, {})));
 }
 
 /** Waits until every image inside `root` has loaded (or failed), so none is missing from the PDF. */
