@@ -102,3 +102,10 @@
 - [x] Admins page: add (shows a starting password once), reset password, turn off, remove
 - [x] Only admins: every login is an admin; any other role is refused
 - [ ] Image and video upload (waits for Phase 4 / Blob)
+
+### Phase 7c: Site changes of 2026-12-03 ✅
+
+- [x] New section `about` (the KJS India page, `/about`); section `promoters` removed with the Promoter Profile page
+- [x] The pitch page moved to `/jvpartner` (`/marico` redirects). Its section is still called `marico` in the database, so the PIN saved in the admin page carries over; visitors never see that name. The film was replaced by `marico.deck`: one picture per slide plus a PDF
+- [x] Sections are now: site, home, about, productsPage, units, products, clientPacks, machinery, gallery, supplyChain, certifications, marico, slides
+- [x] Production upgraded the same day (dry run first: no section had admin edits)

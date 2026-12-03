@@ -6,6 +6,9 @@ Items marked **(confirm)** are not verified. Don't show them to clients until th
 ## Company
 
 - **Name:** KJS India Pvt. Ltd. Operating since 2020.
+- **History (from the owner, 2026-12-03):** formerly a 100% subsidiary of Mondelez Asia Pacific Pte Ltd, Singapore, and Kraft Foods International Services LLC, USA. Acquired in 2020 with a vision of contract manufacturing.
+- **Unit 1 capacity:** 95% of the capacity utilised (owner, 2026-12-03).
+- **Unit 2 (2026):** "Much bigger, much better." Target: aggressive market entry.
 - **Taglines:** "Your Brand, Our Expertise" (coffee catalogue) and "Trusted co-manufacturing partner".
 - **Address:** Plot No. 1 & 2, Phase III, IDA Pashamylaram, Patancheru (M), Sangareddy (D), Hyderabad, Telangana 502307, India.
 - **Phone:** +91 97037 35666 (website). The confectionery catalogue says +91 83416 59999 **(confirm which is correct)**.
@@ -122,10 +125,8 @@ Items marked **(confirm)** are not verified. Don't show them to clients until th
 
 ## Still needed from the owner
 
-- A real Unit 2 photo.
-- The aerial factory photo (page 4 of the coffee catalogue).
+- A real Unit 2 photo. (The site now uses `units/unit-2-front.jpg`, a picture of the building with the KJS India sign.)
 - The Continental Coffee logo.
 - The final best-seller list.
 - Confirmation of the items marked **(confirm)** above.
 - Certifications (placeholders on the site now): name, issuing body, validity, certificate image, and which unit each covers.
-- Promoter Profile (placeholders on the site now): names, photos, roles, profile text and key points.
