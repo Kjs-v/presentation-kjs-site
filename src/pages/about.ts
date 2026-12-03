@@ -4,7 +4,7 @@
  * the first has its circle on the left and its text on the dark side, the next the other way round, and so on.
  * Each circle is a photo, or the client logos (site.partners) turning around a hub.
  * Circles are 400 px, but never reach the curve: when the window is narrower they shrink to fit.
- * Hover a section: the text grows a little, the short lines light up and the circle gets a ring.
+ * Hover a section: the text grows a little, the short lines light up and the circle grows slightly.
  * Everything (words, photos, colours, fonts) comes from content.about.
  */
 import type { About, Content } from '../../content/content.schema';

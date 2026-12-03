@@ -2835,13 +2835,9 @@ main > * {
   width: var(--d, 400px);
   aspect-ratio: 1;
   border-radius: 50%;
-  padding: 12px;
-  background: #151a26;
-  border: 2px solid transparent;
+  overflow: hidden;
   box-shadow: 0 30px 60px rgb(0 0 0 / 35%);
-  transition:
-    border-color 0.35s,
-    transform 0.45s;
+  transition: transform 0.45s;
 }
 .ab-photo {
   display: block;
@@ -2851,9 +2847,8 @@ main > * {
   object-fit: cover;
 }
 .ab-clients {
-  padding: 0;
+  overflow: visible;
   background: #fbf8f2;
-  border-color: #e2d6bf;
 }
 .ab-hub {
   position: absolute;
@@ -2993,7 +2988,7 @@ main > * {
   font-weight: 600;
   line-height: 1.35;
 }
-/* Hover: the text grows a little, the lines light up, the circle gets a ring. */
+/* Hover: the text grows a little, the lines light up, the circle grows slightly. */
 .ab-row:hover .ab-text,
 .ab-row:focus-within .ab-text {
   transform: scale(1.045);
@@ -3008,7 +3003,6 @@ main > * {
 }
 .ab-row:hover .ab-circle,
 .ab-row:focus-within .ab-circle {
-  border-color: var(--ab-accent);
   transform: scale(1.03);
 }
 .ab-row:hover .ab-logo {
