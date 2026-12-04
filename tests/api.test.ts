@@ -141,25 +141,25 @@ describe('editing and publishing', () => {
     const home = (await call('GET', '/api/admin/sections/home', { cookie: editor })).data;
     const mine = await call('PUT', '/api/admin/sections/home', {
       cookie: editor,
-      body: { data: { ...home.draft, summary: 'Edited by the editor' }, version: home.version },
+      body: { data: { ...home.draft, title: 'Edited by the editor' }, version: home.version },
     });
     expect(mine.status).toBe(200);
     const theirs = await call('PUT', '/api/admin/sections/home', {
       cookie: admin,
-      body: { data: { ...home.draft, summary: 'Edited by the admin' }, version: home.version },
+      body: { data: { ...home.draft, title: 'Edited by the admin' }, version: home.version },
     });
     expect(theirs.status).toBe(409);
     expect(theirs.data.error).toContain('editor@test.local');
   });
 
   it('keeps drafts off the live site until published', async () => {
-    expect((await call('GET', '/api/content')).data.home.summary).toBe(content.home.summary);
+    expect((await call('GET', '/api/content')).data.home.title).toBe(content.home.title);
     const published = await call('POST', '/api/admin/publish', {
       cookie: editor,
       body: { note: 'New summary' },
     });
     expect(published.status).toBe(200);
-    expect((await call('GET', '/api/content')).data.home.summary).toBe('Edited by the editor');
+    expect((await call('GET', '/api/content')).data.home.title).toBe('Edited by the editor');
   });
 
   it('refuses to publish content that breaks across sections', async () => {
@@ -185,7 +185,7 @@ describe('editing and publishing', () => {
     const first = versions[versions.length - 1];
     const res = await call('POST', `/api/admin/versions/${first.id}/restore`, { cookie: editor });
     expect(res.status).toBe(200);
-    expect((await call('GET', '/api/content')).data.home.summary).toBe(content.home.summary);
+    expect((await call('GET', '/api/content')).data.home.title).toBe(content.home.title);
     const after = (await call('GET', '/api/admin/versions', { cookie: editor })).data.versions;
     expect(after[0].note).toBe(`Restored version ${first.id}`);
   });
@@ -194,7 +194,7 @@ describe('editing and publishing', () => {
     // An old copy: no supplyChain section, and the menu has no colour options yet.
     const { supplyChain: _gone, ...old } = structuredClone(content);
     delete (old.site.menu as Partial<typeof old.site.menu>).colour;
-    old.home.summary = 'Summary from an old version';
+    old.home.title = 'Summary from an old version';
     const [row] = await db()
       .insert(schema.versions)
       .values({ snapshot: old, note: 'Old shape' })
@@ -202,7 +202,7 @@ describe('editing and publishing', () => {
     const res = await call('POST', `/api/admin/versions/${row.id}/restore`, { cookie: editor });
     expect(res.status).toBe(200);
     const live = (await call('GET', '/api/content')).data;
-    expect(live.home.summary).toBe('Summary from an old version');
+    expect(live.home.title).toBe('Summary from an old version');
     expect(live.supplyChain).toEqual(content.supplyChain);
     expect(live.site.menu.colour).toEqual(content.site.menu.colour);
   });

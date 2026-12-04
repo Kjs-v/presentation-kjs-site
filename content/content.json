@@ -220,7 +220,7 @@
   },
   "home": {
     "intro": true,
-    "title": "Trusted by global leaders",
+    "title": "Trusted by global leaders for contract manufacturing in FMCG",
     "clients": [
       {
         "name": "Nestlé",
@@ -251,7 +251,6 @@
         "logo": "/media/logos/sleepy-owl-coffee.png"
       }
     ],
-    "summary": "KJS India is your reliable partner for high-quality manufactured products.",
     "buttons": [
       {
         "label": "Explore Our Capabilities",
@@ -334,18 +333,18 @@
     ],
     "stats": [
       {
-        "value": 400,
+        "value": 100,
         "suffix": "+",
         "label": "Tons per day capacity"
       },
       {
-        "value": 100,
-        "suffix": "+",
-        "label": "Packaging stations"
+        "value": "2020",
+        "label": "Year acquired subsidiary of MNCs"
       },
       {
-        "value": "2020",
-        "label": "Year established"
+        "value": 50,
+        "suffix": "+",
+        "label": "Packaging lines"
       }
     ]
   },
@@ -367,7 +366,10 @@
       {
         "label": "01 · Before 2020",
         "title": "Our roots",
-        "text": "KJS India Private Limited was formerly a 100% subsidiary of Mondelez Asia Pacific Pte Ltd, Singapore, and Kraft Foods International Services LLC, USA. In 2020 we acquired it with one vision: contract manufacturing.",
+        "points": [
+          "KJS India Private Limited was formerly a 100% subsidiary of Mondelez Asia Pacific Pte Ltd, Singapore, and Kraft Foods International Services LLC, USA.",
+          "In 2020 we acquired it with one vision: contract manufacturing."
+        ],
         "media": {
           "kind": "photo",
           "image": "/media/units/unit-1-before-2020.jpg",
@@ -376,9 +378,9 @@
         }
       },
       {
-        "label": "02 · 2020",
+        "label": "02 · 2020 – present",
         "title": "Unit 1",
-        "text": "Stick packs, coffee, beverages and chocolate in Hyderabad.",
+        "points": ["Stick packs, coffee, beverages and chocolate.", "Our plant in Hyderabad."],
         "media": {
           "kind": "photo",
           "image": "/media/units/unit-1-aerial.jpg",
@@ -392,7 +394,7 @@
       {
         "label": "03 · 2020 – present",
         "title": "Clients of Unit 1",
-        "text": "Global brands trust Unit 1 with their products, and the plant runs close to full.",
+        "points": ["Global brands trust KJS with their products.", "The plant runs close to full."],
         "media": {
           "kind": "clients",
           "hubLabel": "Unit 1"
@@ -407,9 +409,13 @@
         }
       },
       {
-        "label": "04 · 2026",
+        "label": "04 · 2026 – Under construction",
         "title": "Unit 2",
-        "text": "Much bigger, much better. Chocolate, biscuits, wafers and cakes at Thogarpally, Sangareddy. Target: aggressive market entry.",
+        "points": [
+          "Much bigger, much better.",
+          "Chocolate, biscuits, wafers, cakes, marshmallows, gummies, protein bars and non-alcoholic beverages.",
+          "At Thogarpally, Sangareddy."
+        ],
         "media": {
           "kind": "photo",
           "image": "/media/units/unit-2-front.jpg",
@@ -531,7 +537,7 @@
     {
       "id": "unit-2",
       "title": "Unit 2",
-      "subtitle": "Chocolate, biscuits, wafers and cakes",
+      "subtitle": "Chocolate, biscuits, wafers, cakes, marshmallows, gummies, protein bars and non-alcoholic beverages",
       "summary": "Our new facility, with production lines for chocolate, biscuits, wafers, cakes and more.",
       "photo": "/media/units/unit-2-render.jpg",
       "stats": [

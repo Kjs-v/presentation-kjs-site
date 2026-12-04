@@ -176,7 +176,7 @@ export const homeSchema = z.object({
   clients: z
     .array(z.object({ name: z.string().describe('Client name'), logo: mediaPath.describe('Logo') }))
     .describe('Client logos under the title, in order'),
-  summary: z.string().describe('Text under the logos'),
+  summary: z.string().optional().describe('Text under the logos (optional; leave empty for none)'),
   buttons: z.array(button).describe('Buttons'),
   packs: z
     .array(
@@ -456,7 +456,7 @@ export const aboutSchema = z.object({
       z.object({
         label: z.string().describe('Small label above the title, e.g. 01 · 2020'),
         title: z.string().describe('Title'),
-        text: z.string().describe('Text'),
+        points: z.array(z.string()).min(1).describe('Bullet points under the title, in order'),
         media: z
           .discriminatedUnion('kind', [
             z.object({

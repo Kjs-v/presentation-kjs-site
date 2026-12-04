@@ -162,7 +162,7 @@ export const homePage: Page = ({ home }) =>
               return li;
             }),
           ),
-          h('p', { class: 'home-summary' }, home.summary),
+          home.summary ? h('p', { class: 'home-summary' }, home.summary) : null,
           h('div', { class: 'actions' }, ...home.buttons.map((b) => buttonLink(b))),
         ),
         packCarousel(home.packs),

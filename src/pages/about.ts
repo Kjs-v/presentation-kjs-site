@@ -70,7 +70,7 @@ function row(section: About['sections'][number], index: number, content: Content
     { class: 'ab-text' },
     h('p', { class: 'ab-label' }, h('i'), h('span', {}, section.label)),
     h('h2', {}, section.title),
-    h('p', { class: 'ab-body' }, section.text),
+    h('ul', { class: 'ab-body ab-points' }, ...section.points.map((t) => h('li', {}, t))),
     section.stat
       ? h('div', { class: 'ab-stat' }, h('strong', {}, section.stat.value), h('span', {}, section.stat.label))
       : null,
