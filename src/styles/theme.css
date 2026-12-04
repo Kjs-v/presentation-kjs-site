@@ -626,6 +626,34 @@ main > * {
   width: 20px;
   height: 20px;
 }
+/* Phones: hidden until the video is tapped, then sharp at the top right, clear of the page buttons. */
+@media (max-width: 760px) {
+  .video-fullscreen {
+    --near: 1;
+    top: 16px;
+    right: 16px;
+    bottom: auto;
+    padding: 11px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    filter: none;
+    transform: none;
+    background: #000000a6;
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+  .video-fullscreen.shown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  /* Icon only, so it stays clear of the heading; the label is still read out (aria-label). */
+  .video-fullscreen span {
+    display: none;
+  }
+}
 .unit-video:fullscreen {
   object-fit: contain;
   background: #000;

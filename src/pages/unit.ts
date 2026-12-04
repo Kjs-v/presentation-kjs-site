@@ -221,6 +221,26 @@ function addVideo(stage: HTMLElement, src: string, label: string | undefined): v
     button.style.setProperty('--near', near.toFixed(2));
   });
   stage.addEventListener('pointerleave', () => button.style.setProperty('--near', '0'));
+
+  // Phones: the button stays hidden (it would sit on the page buttons) until the video itself is tapped,
+  // then shows at the top right for a few seconds.
+  const phone = window.matchMedia('(max-width: 760px)');
+  let hideTimer = 0;
+  const hide = () => {
+    window.clearTimeout(hideTimer);
+    button.classList.remove('shown');
+  };
+  stage.addEventListener('click', (e) => {
+    if (!phone.matches || (e.target as Element).closest('a, button')) return;
+    button.classList.add('shown');
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hide, 4000);
+  });
+  button.addEventListener('click', hide);
+  window.addEventListener('scroll', hide, { passive: true });
+  document.addEventListener('click', (e) => {
+    if (!stage.contains(e.target as Node)) hide();
+  });
   stage.append(button);
 }
 
