@@ -1101,6 +1101,16 @@ main > * {
 .card p {
   color: var(--c-muted);
 }
+.card-points {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--c-muted);
+}
+.card-points li::marker {
+  color: var(--c-accent);
+}
 .group-title {
   display: flex;
   align-items: center;

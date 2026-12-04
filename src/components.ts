@@ -20,11 +20,19 @@ export function stats(list: Stat[]): HTMLElement {
   );
 }
 
-export function cards(list: { title: string; body: string }[]): HTMLElement {
+export function cards(list: { title: string; body: string; points?: string[] }[]): HTMLElement {
   return h(
     'div',
     { class: 'card-grid' },
-    ...list.map((c) => h('article', { class: 'card' }, h('h3', {}, c.title), h('p', {}, c.body))),
+    ...list.map((c) =>
+      h(
+        'article',
+        { class: 'card' },
+        h('h3', {}, c.title),
+        c.body ? h('p', {}, c.body) : null,
+        c.points?.length ? h('ul', { class: 'card-points' }, ...c.points.map((t) => h('li', {}, t))) : null,
+      ),
+    ),
   );
 }
 

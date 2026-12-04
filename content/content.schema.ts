@@ -29,7 +29,8 @@ const slug = z.string().regex(/^[a-z0-9-]+$/, 'Lowercase letters, numbers and da
 
 const titleBody = z.object({
   title: z.string().min(1).describe('Title'),
-  body: z.string().describe('Text'),
+  body: z.string().describe('Text (can be left empty when there are bullet points)'),
+  points: z.array(z.string()).optional().describe('Bullet points under the text (optional)'),
 });
 
 const stat = z.object({

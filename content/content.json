@@ -339,7 +339,7 @@
       },
       {
         "value": "2020",
-        "label": "Year acquired subsidiary of MNCs"
+        "label": "Acquired an MNC subsidiary"
       },
       {
         "value": 50,
@@ -380,7 +380,7 @@
       {
         "label": "02 · 2020 – present",
         "title": "Unit 1",
-        "points": ["Stick packs, coffee, beverages and chocolate.", "Our plant in Hyderabad."],
+        "points": ["Stick packs", "Coffee", "Beverages", "Chocolate", "Our plant in Hyderabad"],
         "media": {
           "kind": "photo",
           "image": "/media/units/unit-1-aerial.jpg",
@@ -557,7 +557,17 @@
       "highlights": [
         {
           "title": "New production lines",
-          "body": "Chocolate, biscuits, wafers, cakes and more, under one roof."
+          "body": "",
+          "points": [
+            "Chocolate",
+            "Biscuits",
+            "Wafers",
+            "Cakes",
+            "Marshmallows",
+            "Gummies",
+            "Protein bars",
+            "Non-alcoholic beverages"
+          ]
         },
         {
           "title": "One base for partners",
