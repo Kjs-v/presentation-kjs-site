@@ -683,7 +683,7 @@ main > * {
 .home-hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
   gap: 32px;
   align-items: start;
   padding-block: clamp(12px, 2.5vh, 32px) clamp(6px, 1.5vh, 18px);
@@ -696,7 +696,7 @@ main > * {
 }
 .home-copy h1 {
   margin: 0;
-  font-size: clamp(38px, 5.2vw, 88px);
+  font-size: clamp(36px, 4.8vw, 82px);
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -769,7 +769,7 @@ main > * {
 }
 .pack-stage {
   position: relative;
-  height: clamp(340px, 33vw, 500px);
+  height: clamp(360px, 38vw, 600px);
 }
 .pack-floor {
   position: absolute;
@@ -785,7 +785,7 @@ main > * {
   inset: 0;
 }
 .pack-item {
-  --pw: clamp(90px, 13vw, 200px);
+  --pw: clamp(90px, 15vw, 240px);
   position: absolute;
   left: 50%;
   top: 46%;
