@@ -528,6 +528,21 @@ main > * {
   visibility: visible;
   transform: translate(-50%, 0);
 }
+/* Phones: centring on the button pushed the hidden list past the right edge, which let the
+   whole page scroll sideways. Show it as a panel pinned to the bottom of the screen instead. */
+@media (max-width: 760px) {
+  .find-menu {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    transform: translateY(6px);
+  }
+  .find-us.open .find-menu {
+    transform: none;
+  }
+}
 .find-place {
   display: grid;
   gap: 2px;

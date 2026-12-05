@@ -541,6 +541,8 @@
       "subtitle": "Chocolate, biscuits, wafers, cakes, marshmallows, gummies, protein bars and non-alcoholic beverages",
       "summary": "Our new facility, with production lines for chocolate, biscuits, wafers, cakes and more.",
       "photo": "/media/units/unit-2-render.jpg",
+      "video": "/media/video/unit-2-loop.mp4",
+      "videoFullscreenLabel": "Watch full screen",
       "stats": [
         {
           "value": "39,068 m²",
