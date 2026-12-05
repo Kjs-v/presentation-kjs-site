@@ -542,6 +542,7 @@
       "summary": "Our new facility, with production lines for chocolate, biscuits, wafers, cakes and more.",
       "photo": "/media/units/unit-2-render.jpg",
       "video": "/media/video/unit-2-loop.mp4",
+      "videoLight": "/media/video/unit-2-loop-light.mp4",
       "videoFullscreenLabel": "Watch full screen",
       "stats": [
         {
@@ -561,15 +562,7 @@
         {
           "title": "New production lines",
           "body": "",
-          "points": [
-            "Chocolate",
-            "Biscuits",
-            "Wafers",
-            "Cakes",
-            "Marshmallows",
-            "Gummies",
-            "Protein bars"
-          ]
+          "points": ["Chocolate", "Biscuits", "Wafers", "Cakes", "Marshmallows", "Gummies", "Protein bars"]
         },
         {
           "title": "One base for partners",

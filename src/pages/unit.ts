@@ -156,6 +156,69 @@ export function unitPanel(unit: Unit, tab: Tab, content: Content): HTMLElement {
   );
 }
 
+type NetworkInfo = { saveData?: boolean; effectiveType?: string };
+
+/**
+ * True when the browser reports data saver or a 2G-class connection (Chrome, Edge and Android; Safari reports
+ * nothing). "3g" and the speed estimate are not used: on a fresh page Chrome often reports them on good broadband.
+ */
+function slowConnection(): boolean {
+  const c = (navigator as Navigator & { connection?: NetworkInfo }).connection;
+  if (!c) return false;
+  return Boolean(c.saveData) || ['slow-2g', '2g'].includes(c.effectiveType ?? '');
+}
+
+/** Milliseconds the full video may take to start before it is swapped for unit.videoLight. */
+const LIGHT_FALLBACK_MS = 4000;
+/** Milliseconds the full video may sit buffering mid-play before the swap (short blips at the start are normal). */
+const STALL_MS = 1500;
+
+/**
+ * Plays unit.videoLight instead of the full video when the connection is slow: when the browser says so, when the
+ * full video has not started after LIGHT_FALLBACK_MS, or when it stays stuck buffering for STALL_MS during its first
+ * loop. The last two also cover browsers that report no connection speed (Safari).
+ */
+function useLightWhenSlow(video: HTMLVideoElement, light: string | undefined): void {
+  if (!light) return;
+  if (slowConnection()) {
+    video.src = light;
+    return;
+  }
+  let switched = false;
+  let started = false;
+  const switchToLight = () => {
+    if (switched) return;
+    switched = true;
+    window.clearTimeout(timer);
+    const at = video.currentTime;
+    video.src = light;
+    video.addEventListener('loadedmetadata', () => (video.currentTime = at), { once: true });
+    void video.play().catch(() => {});
+  };
+  const timer = window.setTimeout(() => {
+    if (!started) switchToLight();
+  }, LIGHT_FALLBACK_MS);
+  // Stuck buffering after it has started means the network cannot keep up with the full video.
+  let stall = 0;
+  video.addEventListener('playing', () => {
+    started = true;
+    window.clearTimeout(stall);
+  });
+  video.addEventListener('waiting', () => {
+    if (!started || switched) return;
+    window.clearTimeout(stall);
+    stall = window.setTimeout(switchToLight, STALL_MS);
+  });
+  // A whole loop played without trouble: the full video is fine, stop watching.
+  video.addEventListener('ended', () => (switched = true), { once: true });
+  video.addEventListener('timeupdate', function check() {
+    if (video.duration && video.currentTime > video.duration - 1) {
+      switched = true;
+      video.removeEventListener('timeupdate', check);
+    }
+  });
+}
+
 /** unit.video: a silent loop over the big photo (skipped when the viewer prefers less motion). */
 function backgroundVideo(src: string): HTMLVideoElement | null {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
@@ -178,9 +241,12 @@ type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
  * The background video, plus (when unit.videoFullscreenLabel is set) a button at the bottom right that plays it
  * full screen. The button stays faint and slightly blurred, and sharpens as the pointer comes near it.
  */
-function addVideo(stage: HTMLElement, src: string, label: string | undefined): void {
+function addVideo(stage: HTMLElement, src: string, label: string | undefined, light?: string): void {
   let video = backgroundVideo(src) as FullscreenVideo | null;
-  if (video) stage.prepend(video);
+  if (video) {
+    useLightWhenSlow(video, light);
+    stage.prepend(video);
+  }
   stage.prepend(stage.querySelector('img.unit-photo')!); // the photo stays underneath the video
   if (!label) return;
 
@@ -201,7 +267,7 @@ function addVideo(stage: HTMLElement, src: string, label: string | undefined): v
         loop: true,
       }) as FullscreenVideo;
       video.muted = true;
-      video.src = src;
+      video.src = light && slowConnection() ? light : src;
       stage.insertBefore(video, stage.querySelector('img.unit-photo')!.nextSibling);
     }
     video.controls = true;
@@ -280,7 +346,7 @@ export const unitPage: Page = (content, params) => {
     h('div', { class: 'unit-heading' }, h('h1', {}, unit.title), h('p', {}, unit.subtitle)),
     tabs,
   );
-  if (unit.video) addVideo(stage, unit.video, unit.videoFullscreenLabel);
+  if (unit.video) addVideo(stage, unit.video, unit.videoFullscreenLabel, unit.videoLight);
 
   const panel = active ? unitPanel(unit, active, content) : null;
 
