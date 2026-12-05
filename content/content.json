@@ -413,7 +413,7 @@
         "title": "Unit 2",
         "points": [
           "Much bigger, much better.",
-          "Chocolate, biscuits, wafers, cakes, marshmallows, gummies, protein bars and non-alcoholic beverages.",
+          "Chocolate, biscuits, wafers, cakes, marshmallows, gummies and protein bars.",
           "At Thogarpally, Sangareddy.",
           "Target completion: June 2027."
         ],
@@ -538,7 +538,7 @@
     {
       "id": "unit-2",
       "title": "Unit 2",
-      "subtitle": "Chocolate, biscuits, wafers, cakes, marshmallows, gummies, protein bars and non-alcoholic beverages",
+      "subtitle": "Chocolate, biscuits, wafers, cakes, marshmallows, gummies and protein bars",
       "summary": "Our new facility, with production lines for chocolate, biscuits, wafers, cakes and more.",
       "photo": "/media/units/unit-2-render.jpg",
       "video": "/media/video/unit-2-loop.mp4",
@@ -568,8 +568,7 @@
             "Cakes",
             "Marshmallows",
             "Gummies",
-            "Protein bars",
-            "Non-alcoholic beverages"
+            "Protein bars"
           ]
         },
         {
