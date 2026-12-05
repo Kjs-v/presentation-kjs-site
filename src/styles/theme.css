@@ -606,7 +606,8 @@ main > * {
   z-index: -2;
   background: linear-gradient(0deg, var(--c-bg) 0%, transparent 22%), var(--c-hero-overlay);
 }
-/* Unit video: faint "Watch full screen" button, bottom right; sharpens as the pointer nears it (--near, 0 to 1) */
+/* Unit video: faint full-screen icon button, bottom right; sharpens as the pointer nears it (--near, 0 to 1).
+   Icon only; the label is its tooltip and is read out (aria-label). */
 .video-fullscreen {
   --near: 0;
   position: absolute;
@@ -615,8 +616,8 @@ main > * {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
+  justify-content: center;
+  padding: 11px;
   border: 1px solid #ffffff66;
   border-radius: 999px;
   background: #0000004d;
@@ -648,7 +649,6 @@ main > * {
     top: 16px;
     right: 16px;
     bottom: auto;
-    padding: 11px;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -663,10 +663,6 @@ main > * {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-  }
-  /* Icon only, so it stays clear of the heading; the label is still read out (aria-label). */
-  .video-fullscreen span {
-    display: none;
   }
 }
 .unit-video:fullscreen {

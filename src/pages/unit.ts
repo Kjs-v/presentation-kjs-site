@@ -190,7 +190,8 @@ function addVideo(stage: HTMLElement, src: string, label: string | undefined): v
     'aria-label': label,
     title: label,
   });
-  button.append(icon('maximize'), h('span', {}, label));
+  button.append(icon('maximize')); // icon only; the label is read out and shown as a tooltip
+
   button.addEventListener('click', () => {
     if (!video) {
       // Reduced-motion viewers have no background video; make one only when they ask for it.

@@ -226,7 +226,7 @@ export const unitSchema = z.object({
     .string()
     .optional()
     .describe(
-      'Optional: button at the bottom right that plays the video full screen, e.g. Watch full screen',
+      'Optional: turns on the full-screen icon button at the bottom right of the video; this text is its tooltip and what screen readers say, e.g. Watch full screen',
     ),
   photoCaption: z.string().optional().describe("Label on the photo, e.g. Architect's render"),
   mapUrl: url.optional().describe('Google Maps link to this unit'),
