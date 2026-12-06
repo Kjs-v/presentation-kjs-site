@@ -2676,10 +2676,10 @@ main > * {
   place-items: center;
 }
 .mlock-card {
-  width: min(420px, 100%);
+  width: min(420px, calc(100vw - 32px));
   display: grid;
   gap: 12px;
-  padding: 32px 28px;
+  padding: 32px min(28px, 5vw);
   border-radius: 20px;
   background: var(--c-surface);
   border: 1px solid var(--c-edge);
@@ -2703,11 +2703,11 @@ main > * {
 .mlock-pin {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: min(12px, 2.5vw);
   margin: 8px 0 2px;
 }
 .mlock-digit {
-  width: 56px;
+  width: min(56px, 15vw);
   height: 64px;
   border-radius: 14px;
   border: 2px solid var(--c-edge);
@@ -2878,6 +2878,7 @@ main > * {
 }
 .ab-row {
   position: relative;
+  overflow-x: clip; /* the spinning logos stick out on phones; never let them push the page sideways */
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;

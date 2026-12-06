@@ -10,6 +10,7 @@
 import type { About, Content } from '../../content/content.schema';
 import type { Page } from '../lib/router';
 import { h, routeLink } from '../lib/dom';
+import { ABOUT_FONT_WEIGHTS, googleFontsHref } from '../lib/theme';
 
 const MAX = 400; // circle size when there is room (px)
 const MIN = 180;
@@ -21,12 +22,7 @@ function loadFonts(families: string[]): void {
   const key = families.join('|');
   if (!families.length || fontsLoaded === key) return;
   fontsLoaded = key;
-  const query = families
-    .map((f) => 'family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@400;500;600;700')
-    .join('&');
-  document.head.append(
-    h('link', { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${query}&display=swap` }),
-  );
+  document.head.append(h('link', { rel: 'stylesheet', href: googleFontsHref(families, ABOUT_FONT_WEIGHTS) }));
 }
 
 function circle(section: About['sections'][number], content: Content): HTMLElement {

@@ -92,6 +92,27 @@ function adminPage(): Plugin {
   };
 }
 
+/**
+ * Offline mode: turns src/offline/sw.template.js into dist/sw.js, filled in with this build's version and the
+ * files the public site needs to open (the admin page is left out: it needs the internet anyway).
+ */
+function offlineMode(): Plugin {
+  return {
+    name: 'kjs-offline-mode',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const files = Object.keys(bundle).filter((f) => !f.startsWith('assets/admin') && f !== 'admin.html');
+      const shell = ['/index.html', '/favicon.ico', '/favicon.png', ...files.filter((f) => f.startsWith('assets/')).map((f) => '/' + f)];
+      const version = Date.now().toString(36);
+      const source = fs
+        .readFileSync('src/offline/sw.template.js', 'utf8')
+        .replace('__VERSION__', JSON.stringify(version))
+        .replace('__SHELL__', JSON.stringify(shell));
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source });
+    },
+  };
+}
+
 export default defineConfig({
   // Files in public/ (including public/media) are served from the site root, e.g. /media/products/x.jpg
   publicDir: 'public',
@@ -100,5 +121,5 @@ export default defineConfig({
     outDir: 'dist',
     rollupOptions: { input: { main: 'index.html', admin: 'admin.html' } },
   },
-  plugins: [adminPage(), localApi()],
+  plugins: [adminPage(), localApi(), offlineMode()],
 });

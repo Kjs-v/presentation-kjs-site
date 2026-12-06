@@ -4,10 +4,12 @@
  * - Full company profile: every unit section and Gallery, one after another.
  * Both use the browser's own "Save as PDF", so text stays sharp and searchable. All words come from site.menu.download.
  * The 3D supply-chain scene is saved as a still picture (canvases are swapped for an image while printing).
+ * - Run Offline: saves the whole site on this device so it opens without internet (src/lib/offline.ts).
  */
 import type { Content } from '../../content/content.schema';
 import { h } from '../lib/dom';
 import { icon } from '../lib/icons';
+import { offlineSupported, runOffline } from '../lib/offline';
 import { galleryPage } from '../pages/gallery';
 import { supplyChainSummary } from '../pages/supply-chain';
 import { unitPage, unitPanel } from '../pages/unit';
@@ -67,8 +69,9 @@ export function downloadMenu(content: Content): HTMLElement {
   );
   const thisPage = h('button', { type: 'button', class: 'colour-mode', role: 'menuitem' }, t.thisPage);
   const profile = h('button', { type: 'button', class: 'colour-mode', role: 'menuitem' }, t.fullProfile);
+  const offline = h('button', { type: 'button', class: 'colour-mode', role: 'menuitem' }, t.offline);
   const status = h('p', { class: 'download-status', role: 'status' });
-  const pop = h('div', { class: 'colour-pop download-pop', role: 'menu' }, thisPage, profile, status);
+  const pop = h('div', { class: 'colour-pop download-pop', role: 'menu' }, thisPage, profile, offline, status);
   pop.hidden = true;
   const wrap = h('div', { class: 'colour-wrap' }, button, pop);
 
@@ -83,7 +86,7 @@ export function downloadMenu(content: Content): HTMLElement {
   button.addEventListener('click', () => {
     if (!pop.hidden) return close();
     pop.hidden = false;
-    status.textContent = '';
+    if (!saving) status.textContent = '';
     button.setAttribute('aria-expanded', 'true');
     document.addEventListener('pointerdown', outside, true);
   });
@@ -106,6 +109,29 @@ export function downloadMenu(content: Content): HTMLElement {
     await imagesReady(book);
     close();
     window.print();
+  });
+
+  // Run Offline: the menu stays open to show progress; it keeps saving if the menu is closed.
+  let saving = false;
+  offline.addEventListener('click', async () => {
+    if (saving) return;
+    if (!offlineSupported()) {
+      status.textContent = t.offlineUnsupported;
+      return;
+    }
+    saving = true;
+    offline.disabled = true;
+    try {
+      const failed = await runOffline(content, (done, total) => {
+        status.textContent = t.offlineSaving.replace('{done}', String(done)).replace('{total}', String(total));
+      });
+      status.textContent = failed ? t.offlineFailed.replace('{count}', String(failed)) : t.offlineReady;
+    } catch {
+      status.textContent = t.offlineUnsupported;
+    } finally {
+      saving = false;
+      offline.disabled = false;
+    }
   });
 
   // Also covers Ctrl+P. The profile is removed once the print dialog closes.

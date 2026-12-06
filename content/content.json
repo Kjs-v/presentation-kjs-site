@@ -210,7 +210,12 @@
         "label": "Download PDF",
         "thisPage": "This page",
         "fullProfile": "Full company profile",
-        "preparing": "Preparing the PDF…"
+        "preparing": "Preparing the PDF…",
+        "offline": "Run Offline",
+        "offlineSaving": "Saving for offline… {done} of {total} files",
+        "offlineReady": "Ready. This device can now open the site without internet.",
+        "offlineFailed": "{count} files could not be saved. Check the internet and press Run Offline again.",
+        "offlineUnsupported": "This browser cannot run the site offline. Please use Chrome, Edge or Safari."
       },
       "pager": {
         "previous": "Previous page",

@@ -9,6 +9,17 @@ const STORAGE_KEY = 'kjs-theme';
 const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 let ids: string[] = [];
 
+export const SITE_FONT_WEIGHTS = '400;600;700;900';
+export const ABOUT_FONT_WEIGHTS = '400;500;600;700';
+
+/** The Google Fonts stylesheet link for these families (also used by Run Offline to save the fonts). */
+export function googleFontsHref(families: string[], weights: string): string {
+  const query = families
+    .map((f) => 'family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@' + weights)
+    .join('&');
+  return `https://fonts.googleapis.com/css2?${query}&display=swap`;
+}
+
 export function applyTheme(site: Site): void {
   const { theme } = site;
   ids = theme.palettes.map((p) => p.id);
@@ -29,12 +40,9 @@ export function applyTheme(site: Site): void {
   document.head.append(style);
 
   if (theme.googleFonts.length) {
-    const families = theme.googleFonts
-      .map((f) => 'family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@400;600;700;900')
-      .join('&');
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = `https://fonts.googleapis.com/css2?${families}&display=swap`;
+    link.href = googleFontsHref(theme.googleFonts, SITE_FONT_WEIGHTS);
     document.head.append(link);
   }
 

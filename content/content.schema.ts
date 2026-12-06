@@ -149,8 +149,17 @@ export const siteSchema = z.object({
         thisPage: z.string().describe('Option: save the page on screen as PDF'),
         fullProfile: z.string().describe('Option: save the whole company profile as one PDF'),
         preparing: z.string().describe('Shown while the full profile is being prepared'),
+        offline: z.string().describe('Option: save the whole site on this device so it runs without internet'),
+        offlineSaving: z
+          .string()
+          .describe('Shown while saving for offline; {done} and {total} become the file counts'),
+        offlineReady: z.string().describe('Shown when the site is saved and can run without internet'),
+        offlineFailed: z
+          .string()
+          .describe('Shown when some files could not be saved; {count} becomes how many'),
+        offlineUnsupported: z.string().describe('Shown when this browser cannot run the site offline'),
       })
-      .describe('Download as PDF menu in the header'),
+      .describe('Download menu in the header (PDF and Run Offline)'),
     pager: z
       .object({
         previous: z.string().describe('Read out for the left arrow, e.g. Previous page'),

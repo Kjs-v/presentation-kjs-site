@@ -13,6 +13,7 @@ import { unitPage } from './pages/unit';
 import { galleryPage } from './pages/gallery';
 import { jvPartnerPage } from './pages/jv-partner';
 import { notFoundPage } from './pages/not-found';
+import { registerOffline } from './lib/offline';
 
 // Register routes here. Fixed paths first; the "/:unitId" catch-alls last.
 route('/', homePage);
@@ -34,6 +35,7 @@ redirect('/promoter-profile', '/');
 route('/:unitId', unitPage);
 route('/:unitId/:tab', unitPage);
 
+registerOffline();
 const content = await loadContent();
 applyTheme(content.site);
 initEffects();
