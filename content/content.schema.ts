@@ -66,6 +66,9 @@ const palette = z.object({
   heroOverlay: z.string().describe('Gradient over big photos, so text stays readable'),
   heroText: z.string().describe('Text over big photos'),
   heroMuted: z.string().describe('Secondary text over big photos'),
+  heroMutedBg: z
+    .string()
+    .describe('See-through strip behind the secondary text over big photos (e.g. the Unit subtitle), so it reads on any picture'),
   heroShadow: z.string().describe('Shadow under big titles (CSS text-shadow, or none)'),
   menuRing: z.string().describe('Faint dots and rings'),
   menuGlow: z.string().describe('Soft glow behind highlights'),

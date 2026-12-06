@@ -1230,10 +1230,18 @@ main > * {
   text-shadow: var(--c-hero-shadow);
 }
 .unit-heading p {
+  width: fit-content;
+  max-width: 100%;
   font-size: clamp(18px, 1.8vw, 32px);
   color: var(--c-hero-muted);
-  /* The units now show their photo or video plainly, so keep the line readable on any picture. */
-  text-shadow: 0 2px 12px rgb(0 0 0 / 55%);
+  /* The units show their photo or video plainly; a soft see-through strip keeps this line readable on any picture. */
+  padding: 0.2em 0.6em;
+  margin-left: -0.6em;
+  border-radius: 0.5em;
+  background: var(--c-hero-muted-bg);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 45%);
 }
 .unit-tabs {
   display: flex;
@@ -2752,10 +2760,27 @@ main > * {
 
 /* The deck: one picture per slide, always on a dark stage (it is projected), whatever site theme is chosen. */
 .jvdeck {
+  /* Room the slide must leave on screen: header, space above, the gap and the Back / Next bar, space below. */
+  --jv-room: calc(var(--header-h) + 32px + 14px + 44px + 20px);
   display: grid;
   gap: 14px;
-  max-width: 1500px;
+  /* As wide as fits, but never taller than the screen, so Back / Next stay visible without scrolling. */
+  max-width: min(1500px, calc((100svh - var(--jv-room)) * 16 / 9));
   margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .jvdeck {
+    --jv-room: calc(var(--header-h) + 32px + 14px + 92px + 20px); /* the bar wraps onto two lines */
+  }
+}
+/* Phones held sideways: little height, and the narrow slide makes the bar wrap, so trim the space above. */
+@media (max-height: 500px) {
+  .page-jv {
+    padding-top: 8px;
+  }
+  .jvdeck {
+    --jv-room: calc(var(--header-h) + 8px + 14px + 92px + 8px);
+  }
 }
 .jvdeck-stage {
   position: relative;
