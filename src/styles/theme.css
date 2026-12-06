@@ -599,6 +599,13 @@ main > * {
   height: 100%;
   object-fit: cover;
 }
+/* The background video fades in over its first-frame picture once it starts playing. */
+.unit-video {
+  transition: opacity 0.6s ease;
+}
+.unit-video.is-loading {
+  opacity: 0;
+}
 .unit-stage::before {
   content: '';
   position: absolute;

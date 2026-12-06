@@ -232,6 +232,9 @@ function backgroundVideo(src: string): HTMLVideoElement | null {
   video.muted = true;
   video.autoplay = true;
   video.src = src;
+  // Fades in once it is really playing, so the picture underneath never jumps to it.
+  video.classList.add('is-loading');
+  video.addEventListener('playing', () => video.classList.remove('is-loading'), { once: true });
   return video;
 }
 
@@ -341,7 +344,15 @@ export const unitPage: Page = (content, params) => {
   const stage = h(
     'section',
     { class: `unit-stage${active ? ' has-tab' : ''}` },
-    h('img', { src: unit.photo, alt: `${unit.title} building`, class: 'unit-photo' }),
+    h('img', {
+      // While the video loads, show its first frame (unit.videoPoster) rather than the photo, so it starts seamlessly.
+      src:
+        unit.video && unit.videoPoster && !matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? unit.videoPoster
+          : unit.photo,
+      alt: `${unit.title} building`,
+      class: 'unit-photo',
+    }),
     unit.photoCaption ? h('span', { class: 'photo-caption' }, unit.photoCaption) : null,
     h('div', { class: 'unit-heading' }, h('h1', {}, unit.title), h('p', {}, unit.subtitle)),
     tabs,

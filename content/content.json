@@ -445,6 +445,7 @@
       "summary": "KJS India’s facility in IDA Pashamylaram, Telangana.",
       "photo": "/media/units/unit-1-front.jpg",
       "video": "/media/video/unit-1-loop.mp4",
+      "videoPoster": "/media/video/unit-1-loop-first-frame.webp",
       "videoFullscreenLabel": "Watch full screen",
       "stats": [
         {
@@ -542,6 +543,7 @@
       "summary": "Our new facility, with production lines for chocolate, biscuits, wafers, cakes and more.",
       "photo": "/media/units/unit-2-render.jpg",
       "video": "/media/video/unit-2-loop.mp4",
+      "videoPoster": "/media/video/unit-2-loop-first-frame.webp",
       "videoLight": "/media/video/unit-2-loop-light.mp4",
       "videoFullscreenLabel": "Watch full screen",
       "stats": [

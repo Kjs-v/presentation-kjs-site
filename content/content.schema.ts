@@ -222,6 +222,11 @@ export const unitSchema = z.object({
     .describe(
       'Optional: short silent video that loops over the big photo (mp4; the photo shows while it loads and in the PDF)',
     ),
+  videoPoster: mediaPath
+    .optional()
+    .describe(
+      "Optional: the video's first frame as a picture. Shown instead of the big photo while the video loads, so the video starts without a visible jump",
+    ),
   videoLight: mediaPath
     .optional()
     .describe(
