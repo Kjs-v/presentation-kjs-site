@@ -5,12 +5,14 @@
  * Each circle is a photo, or the client logos (site.partners) turning around a hub.
  * Circles are 400 px, but never reach the curve: when the window is narrower they shrink to fit.
  * Hover a section: the text grows a little, the short lines light up and the circle grows slightly.
+ * Optional full-screen welcome photo on arrival: see src/widgets/welcome-photo.ts.
  * Everything (words, photos, colours, fonts) comes from content.about.
  */
 import type { About, Content } from '../../content/content.schema';
 import type { Page } from '../lib/router';
 import { h, routeLink } from '../lib/dom';
 import { ABOUT_FONT_WEIGHTS, googleFontsHref } from '../lib/theme';
+import { welcomePhoto } from '../widgets/welcome-photo';
 
 const MAX = 400; // circle size when there is room (px)
 const MIN = 180;
@@ -163,5 +165,6 @@ export const aboutPage: Page = (content) => {
     layout();
   });
   sizer.observe(story);
+  if (a.welcome) welcomePhoto(a.welcome, a.colours, root);
   return root;
 };

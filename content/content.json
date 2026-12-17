@@ -369,6 +369,12 @@
       "body": "Montserrat, \"Segoe UI\", Arial, sans-serif",
       "googleFonts": ["Cinzel", "Montserrat"]
     },
+    "welcome": {
+      "image": "/media/events/mondelez-handover.jpg",
+      "alt": "The KJS India and Mondelez teams at the handover",
+      "seconds": 5,
+      "showAgainLabel": "Show the photo"
+    },
     "sections": [
       {
         "label": "01 · Before 2020",

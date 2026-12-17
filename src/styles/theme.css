@@ -3189,3 +3189,186 @@ main > * {
   font-size: 1.15rem;
   color: var(--c-muted);
 }
+
+/* ---------- KJS India page: full-screen welcome photo (src/widgets/welcome-photo.ts) ---------- */
+.abw {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #05070d;
+  cursor: pointer;
+  transform-origin: center;
+  transition:
+    transform 0.8s cubic-bezier(0.6, 0, 0.3, 1),
+    opacity 0.5s ease,
+    border-radius 0.8s;
+}
+.abw img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* A blurred copy fills the edges, so a tall phone or a very wide screen never shows empty bars. */
+.abw-bg {
+  object-fit: cover;
+  filter: blur(40px) brightness(0.45) saturate(1.2);
+  scale: 1.2;
+}
+.abw-main {
+  object-fit: contain;
+}
+@media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 2/1) {
+  .abw-main {
+    object-fit: cover;
+  }
+}
+/* Opening: the photo opens out from the centre, comes into focus, then settles in a slow zoom. */
+.abw.enter {
+  animation: abw-reveal 1.4s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+.abw.enter .abw-main {
+  animation:
+    abw-focus 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+    abw-drift 9s 1.8s ease-out both;
+}
+@keyframes abw-reveal {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@keyframes abw-focus {
+  from {
+    opacity: 0;
+    scale: 1.18;
+    filter: blur(18px) brightness(1.6);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+}
+@keyframes abw-drift {
+  to {
+    scale: 1.05;
+  }
+}
+/* Countdown bar along the bottom edge. */
+.abw-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(4px, 0.45vw, 10px);
+  background: var(--ab-accent);
+  transform-origin: left;
+}
+.abw-bar.run {
+  animation:
+    abw-rise 0.7s 1.3s ease-out both,
+    abw-count var(--abw-seconds) 1.3s linear forwards;
+}
+@keyframes abw-rise {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes abw-count {
+  to {
+    transform: scaleX(0);
+  }
+}
+.abw.tucked {
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.abw.faded {
+  pointer-events: none;
+}
+/* The arrow button: slides in from the right edge, under the header. */
+.abw-arrow {
+  --s: clamp(48px, 3.4vw, 88px);
+  position: fixed;
+  z-index: 80;
+  top: var(--abw-top, 80px);
+  right: max(2vw, 14px);
+  width: var(--s);
+  height: var(--s);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ab-accent);
+  color: var(--ab-right);
+  box-shadow: 0 8px 22px #0006;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  translate: calc(100% + 4vw + 40px) 0;
+  transition:
+    translate 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15),
+    opacity 0.3s;
+}
+.abw-arrow.show {
+  opacity: 1;
+  pointer-events: auto;
+  translate: 0 0;
+}
+.abw-arrow svg {
+  width: 50%;
+  height: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: abw-bob 1.6s ease-in-out infinite;
+}
+@keyframes abw-bob {
+  50% {
+    translate: 0 12%;
+  }
+}
+.abw-arrow:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.abw-tip {
+  position: absolute;
+  right: calc(100% + 10px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--ab-right);
+  color: #fff;
+  font-size: clamp(13px, 0.9vw, 20px);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.abw-arrow:hover .abw-tip,
+.abw-arrow:focus-visible .abw-tip {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .abw,
+  .abw-arrow {
+    transition: opacity 0.3s;
+  }
+  .abw.enter,
+  .abw.enter .abw-main,
+  .abw-arrow svg {
+    animation: none;
+  }
+  .abw-bar.run {
+    animation: abw-count var(--abw-seconds) linear forwards;
+  }
+}

@@ -474,6 +474,17 @@ export const aboutSchema = z.object({
       googleFonts: z.array(z.string()).describe('Google Fonts to load for this page (names)'),
     })
     .describe('Page fonts'),
+  welcome: z
+    .object({
+      image: mediaPath.describe('Photo (fills the whole screen)'),
+      alt: z.string().describe('What the photo shows'),
+      seconds: z.number().min(1).max(60).describe('Seconds it stays before shrinking into the arrow button'),
+      showAgainLabel: z.string().describe('Arrow button tooltip (and screen readers), e.g. Show the photo'),
+    })
+    .optional()
+    .describe(
+      'Full-screen photo shown when the page opens (optional). A key, a tap or scrolling tucks it into an arrow button at the top right; the arrow brings it back',
+    ),
   sections: z
     .array(
       z.object({
