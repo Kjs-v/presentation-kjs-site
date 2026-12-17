@@ -3,7 +3,8 @@
  * - It opens out from the centre of the screen and comes into focus, then stays for `seconds`.
  * - Then (or sooner, on any key or a tap) it shrinks into a round down-arrow button at the top right,
  *   which slides in from the right edge. Clicking the arrow grows the photo back to full screen.
- * - Scrolling down fades the photo; once it has faded, the arrow slides in.
+ * - Scrolling down fades the photo. The arrow only shows near the top of the page: it slides away as
+ *   the visitor scrolls down and comes back when they return to the top.
  * On a phone held upright or a very wide screen the whole photo shows on a blurred copy of itself;
  * on ordinary landscape screens (laptops, TVs) it fills the screen edge to edge.
  * The photo and the arrow sit on <body> (above the header) and are removed when the page is left.
@@ -15,6 +16,7 @@ type Welcome = NonNullable<About['welcome']>;
 
 const REVEAL_MS = 1300; // the opening animation; the countdown starts after it
 const ARROW_DELAY_MS = 500; // the arrow slides in once the photo has nearly shrunk away
+const ARROW_HIDE_AFTER_PX = 150; // the arrow slides away once the page is scrolled this far down
 
 export function welcomePhoto(w: Welcome, colours: About['colours'], page: HTMLElement): void {
   const vars = `--ab-accent:${colours.accent};--ab-right:${colours.right}`;
@@ -66,17 +68,20 @@ export function welcomePhoto(w: Welcome, colours: About['colours'], page: HTMLEl
     bar.classList.remove('run');
     card.style.transform = toArrow();
     card.classList.add('tucked');
-    timer = window.setTimeout(() => arrow.classList.add('show'), ARROW_DELAY_MS);
+    timer = window.setTimeout(showArrowIfAtTop, ARROW_DELAY_MS);
   };
 
-  // Scrolling down fades the photo; once it has faded, the arrow slides in.
+  const nearTop = () => scrollY < ARROW_HIDE_AFTER_PX;
+  const showArrowIfAtTop = () => arrow.classList.toggle('show', state === 'tucked' && nearTop());
+
+  // Scrolling down fades the photo (scrolling back up brings it back); the arrow hides while scrolled down.
   const onScroll = () => {
-    if (state === 'tucked' || returning) return;
-    const o = Math.max(0, 1 - scrollY / (innerHeight * 0.4));
+    if (returning) return;
+    if (state === 'tucked') return showArrowIfAtTop();
+    const o = Math.max(0, 1 - scrollY / Math.min(innerHeight * 0.4, 400)); // gone within 400px, even on a short 4K page
     card.style.opacity = String(o);
     const gone = o < 0.05;
     card.classList.toggle('faded', gone);
-    arrow.classList.toggle('show', gone);
     if (gone) {
       clearTimeout(timer);
       bar.classList.remove('run');

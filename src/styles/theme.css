@@ -3042,6 +3042,7 @@ main > * {
   font: 700 clamp(30px, 3.6vw, 46px) / 1.08 var(--ab-head);
   letter-spacing: 0.08em;
   color: var(--ab-right);
+  text-wrap: balance; /* a title that wraps splits evenly, never leaving one word ("1") alone */
 }
 .on-dark .ab-text h2 {
   color: #f6f1e6;
